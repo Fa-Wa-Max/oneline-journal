@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneLine — 365-Day Gratitude Journal</title>
+  <meta name="theme-color" content="#C85A32" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root, [data-theme="linen"] {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DF;
+      --text: #221E1A;
+      --muted: #6E655C;
+      --border: #DFD7C8;
+      --accent: #C85A32;
+      --accent-soft: rgba(200, 90, 50, 0.14);
+      --danger: #B43B2A;
+      --shadow: 0 10px 30px rgba(34, 30, 26, 0.08);
+    }
+    [data-theme="parchment"] {
+      --bg: #F3ECE0;
+      --surface: #FCF8F0;
+      --surface-2: #E8DEC9;
+      --text: #2B241C;
+      --muted: #706455;
+      --border: #D6C9B2;
+      --accent: #8C5A2B;
+      --accent-soft: rgba(140, 90, 43, 0.14);
+    }
+    [data-theme="slate"] {
+      --bg: #EBF0F2;
+      --surface: #F8FAFB;
+      --surface-2: #DCE5EA;
+      --text: #1B272E;
+      --muted: #586A74;
+      --border: #C5D2D9;
+      --accent: #2F5D73;
+      --accent-soft: rgba(47, 93, 115, 0.14);
+    }
+    [data-theme="rose"] {
+      --bg: #F5ECEA;
+      --surface: #FDF8F7;
+      --surface-2: #EADAD7;
+      --text: #2B1F1E;
+      --muted: #735D5A;
+      --border: #D9C3BF;
+      --accent: #A64D4A;
+      --accent-soft: rgba(166, 77, 74, 0.14);
+    }
+    [data-theme="obsidian"] {
+      --bg: #141416;
+      --surface: #1E1E22;
+      --surface-2: #2A2A30;
+      --text: #F2EFE9;
+      --muted: #A6A198;
+      --border: #383840;
+      --accent: #E08A5A;
+      --accent-soft: rgba(224, 138, 90, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .brand .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button, input[type="date"], input[type="time"], input[type="text"], textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.ghost { background: transparent; }
+
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .banner.show { display: flex; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; }
+
+    .quote-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .quote-text { font-style: italic; margin: 0 0 8px; }
+    .quote-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .date-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .date-nav .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      background: var(--surface);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 6px 0 12px;
+    }
+
+    .moods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 14px;
+    }
+    .mood-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .mood-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    .collage {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .collage.c-1 { grid-template-columns: 1fr; }
+    .collage.c-2 { grid-template-columns: 1fr 1fr; }
+    .collage.c-3, .collage.c-4 { grid-template-columns: repeat(2, 1fr); }
+    .photo-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tile button {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: none;
+    }
+
+    .timeline-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cal-cell {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 54px;
+      padding: 6px;
+      font-size: 0.82rem;
+      text-align: left;
+      background: var(--surface-2);
+      position: relative;
+    }
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(18px, 1fr));
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .year-sq {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: var(--surface-2);
+      padding: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat .num { font-size: 1.4rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 42px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--accent); }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .tab-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 12px 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-top: 2px solid var(--accent);
+      font-weight: 700;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .lock-screen.show { display: flex; }
+
+    .hidden { display: none !important; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="card" style="max-width:360px;width:100%;text-align:center;">
+      <h2>OneLine Locked</h2>
+      <p class="small">Enter your 4-digit PIN to open your journal.</p>
+      <input id="unlockPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:1.3rem;letter-spacing:0.35em;width:100%;margin-bottom:10px;" />
+      <button id="unlockBtn" class="primary" style="width:100%;">Unlock Journal</button>
+      <p id="unlockError" class="small" style="color:var(--danger);margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>OneLine</h1>
+        <div class="sub" id="dayProgressText">365-Day Gratitude Journal</div>
+      </div>
+      <div class="controls">
+        <select id="themeSelect" aria-label="Theme">
+          <option value="linen">Warm Linen</option>
+          <option value="parchment">Soft Parchment</option>
+          <option value="slate">Coastal Slate</option>
+          <option value="rose">Terracotta Rose</option>
+          <option value="obsidian">Obsidian Ink</option>
+        </select>
+        <button id="quickBackupBtn" class="ghost" title="Export JSON Backup">Backup</button>
+        <button id="lockNowBtn" class="ghost" title="Lock Journal">Lock</button>
+      </div>
+    </header>
+
+    <div id="reminderBanner" class="banner">
+      <span id="reminderBannerText">Time for your daily OneLine gratitude note.</span>
+      <button id="dismissReminderBtn" class="ghost">Dismiss</button>
+    </div>
+
+    <div id="onThisDayBanner" class="banner show" style="background:var(--surface);border-color:var(--border);">
+      <span id="onThisDayText">On This Day: Start writing today to build future memories.</span>
+    </div>
+
+    <!-- TODAY TAB -->
+    <section id="tab-today" class="tab-panel">
+      <div class="card">
+        <div class="quote-box">
+          <p id="quoteText" class="quote-text"></p>
+          <div class="quote-actions">
+            <button id="refreshQuoteBtn" class="ghost">Refresh</button>
+            <button id="bookmarkQuoteBtn" class="ghost">Bookmark</button>
+            <button id="copyQuoteBtn" class="ghost">Copy</button>
+          </div>
+        </div>
+
+        <div class="date-nav">
+          <div class="group">
+            <button id="prevDayBtn" class="ghost">&lt;</button>
+            <input id="entryDateInput" type="date" />
+            <button id="nextDayBtn" class="ghost">&gt;</button>
+          </div>
+          <div class="group">
+            <button id="jumpTodayBtn" class="ghost">Today</button>
+            <button id="favToggleBtn" class="ghost">&#9734; Favorite</button>
+          </div>
+        </div>
+
+        <label for="entryText" class="small">Gratitude line (up to 140 chars)</label>
+        <textarea id="entryText" maxlength="140" placeholder="One small moment I am grateful for today..."></textarea>
+        <div class="meta-row">
+          <span id="charCount">0 / 140</span>
+          <span id="saveStatus">Ready</span>
+        </div>
+
+        <div class="small">Mood (15 options)</div>
+        <div id="moodSelector" class="moods"></div>
+
+        <div class="row-actions">
+          <label class="mood-pill" style="cursor:pointer;">
+            + Photos (up to 4)
+            <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="voiceBtn" class="ghost">Voice Note</button>
+          <button id="saveEntryBtn" class="primary">Save Entry</button>
+          <button id="shareCardBtn" class="ghost">Share Card</button>
+        </div>
+
+        <div id="photoCollage" class="collage c-1"></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE TAB -->
+    <section id="tab-timeline" class="tab-panel hidden">
+      <div class="card">
+        <h2>Timeline</h2>
+        <div class="row-actions" style="margin-bottom:10px;">
+          <input id="searchInput" type="text" placeholder="Search entries..." style="flex:1;min-width:180px;" />
+          <select id="filterModeSelect">
+            <option value="all">All</option>
+            <option value="favorites">Favorites</option>
+            <option value="photos">With Photos</option>
+          </select>
+          <select id="filterMoodSelect">
+            <option value="all">All Moods</option>
+          </select>
+        </div>
+        <div id="timelineCount" class="small" style="margin-bottom:10px;"></div>
+        <div id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR TAB -->
+    <section id="tab-calendar" class="tab-panel hidden">
+      <div class="card">
+        <div class="date-nav">
+          <h2 id="calendarTitle" style="margin:0;">Calendar</h2>
+          <div class="group">
+            <button id="calPrevBtn" class="ghost">&lt;</button>
+            <button id="calNextBtn" class="ghost">&gt;</button>
+            <button id="calModeToggleBtn" class="ghost">Year View</button>
+          </div>
+        </div>
+        <div id="calendarContainer"></div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS TAB -->
+    <section id="tab-insights" class="tab-panel hidden">
+      <div class="card">
+        <div class="date-nav">
+          <h2 style="margin:0;">Insights</h2>
+          <button id="yearReviewBtn" class="primary">Year in Review</button>
+        </div>
+        <div id="statsGrid" class="stats"></div>
+        <h3>Mood Breakdown</h3>
+        <div id="moodBars"></div>
+      </div>
+    </section>
+
+    <!-- PRO / BACKUP TAB -->
+    <section id="tab-pro" class="tab-panel hidden">
+      <div class="card">
+        <h2>Privacy, Reminders &amp; Backup</h2>
+        <div class="row-actions">
+          <input id="pinSetupInput" type="password" inputmode="numeric" maxlength="4" placeholder="Set/change 4-digit PIN" />
+          <button id="savePinBtn" class="ghost">Save PIN</button>
+          <button id="clearPinBtn" class="ghost">Disable PIN</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+        <div class="row-actions">
+          <label class="small">Daily Reminder:
+            <input id="reminderTimeInput" type="time" value="21:00" />
+          </label>
+          <button id="toggleReminderBtn" class="ghost">Enable Reminder</button>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+        <div class="row-actions">
+          <button id="exportJsonBtn" class="primary">Export JSON Backup</button>
+          <label class="mood-pill" style="cursor:pointer;">
+            Restore JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+        <p id="proStatus" class="small" style="margin-top:10px;"></p>
+      </div>
+
+      <div class="card">
+        <h3>OneLine Pro (Preview)</h3>
+        <p class="small">Cloud sync, extra share card templates, Shared Couple/Family Journals, Gift Passes, and Keepsake Print Books (Quarterly Zine &amp; Year-in-Review Hardcover).</p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-inner">
+      <button class="tab-btn active" data-tab="today">Today</button>
+      <button class="tab-btn" data-tab="timeline">Timeline</button>
+      <button class="tab-btn" data-tab="calendar">Calendar</button>
+      <button class="tab-btn" data-tab="insights">Insights</button>
+      <button class="tab-btn" data-tab="pro">Pro</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const MOODS = [
+        ["Calm", "#7CA5B8"], ["Energized", "#E07A5F"], ["Cozy", "#C98A5B"],
+        ["Bittersweet", "#8D7B9C"], ["Proud", "#D49B35"], ["Grateful", "#C85A32"],
+        ["Hopeful", "#6B9AC4"], ["Reflective", "#7C7267"], ["Joyful", "#E5A93C"],
+        ["Peaceful", "#7E9F93"], ["Inspired", "#B86B43"], ["Tender", "#C97B84"],
+        ["Nostalgic", "#9C7A54"], ["Grounded", "#5E6B52"], ["Restless", "#A35C4D"]
+      ];
+      const QUOTES = [
+        "Notice one small thing that made today lighter.",
+        "Gratitude turns enough into plenty.",
+        "A single quiet line can anchor an entire year.",
+        "Small joys compound when you name them.",
+        "What mattered most in the last five minutes?"
+      ];
+      const THEME_COLORS = {
+        linen: "#C85A32",
+        parchment: "#8C5A2B",
+        slate: "#2F5D73",
+        rose: "#A64D4A",
+        obsidian: "#E08A5A"
+      };
+      const VALID_THEMES = new Set(Object.keys(THEME_COLORS));
+
+      const DB_NAME = "OneLineJournalDB";
+      const DB_VERSION = 1;
+      let db = null;
+
+      let currentDate = todayISO();
+      let selectedMood = "Grateful";
+      let currentPhotos = [];
+      let currentFavorite = false;
+      let calCursor = new Date();
+      let calYearMode = false;
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function isLeapYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+      function dayOfYear(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        const start = new Date(Date.UTC(y, 0, 1));
+        const cur = new Date(Date.UTC(y, m - 1, d));
+        return Math.floor((cur - start) / 86400000) + 1;
+      }
+      function normalizeTheme(theme) {
+        if (VALID_THEMES.has(theme)) return theme;
+        return "obsidian";
+      }
+      function applyTheme(theme) {
+        const safe = normalizeTheme(theme);
+        document.documentElement.setAttribute("data-theme", safe);
+        document.getElementById("themeSelect").value = safe;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", THEME_COLORS[safe]);
+        saveMeta("theme", safe);
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const database = req.result;
+            if (!database.objectStoreNames.contains("entries")) {
+              database.createObjectStore("entries", { keyPath: "date" });
+            }
+            if (!database.objectStoreNames.contains("meta")) {
+              database.createObjectStore("meta", { keyPath: "key" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      function saveMeta(key, value) {
+        if (!db) return;
+        const tx = db.transaction("meta", "readwrite");
+        tx.objectStore("meta").put({ key, value });
+      }
+      function getMeta(key) {
+        return new Promise((resolve) => {
+          if (!db) return resolve(null);
+          const tx = db.transaction("meta", "readonly");
+          const req = tx.objectStore("meta").get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => resolve(null);
+        });
+      }
+      function putEntry(entry) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("entries", "readwrite");
+          tx.objectStore("entries").put(entry);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+      function getEntry(date) {
+        return new Promise((resolve) => {
+          const tx = db.transaction("entries", "readonly");
+          const req = tx.objectStore("entries").get(date);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      }
+      function getAllEntries() {
+        return new Promise((resolve) => {
+          const tx = db.transaction("entries", "readonly");
+          const req = tx.objectStore("entries").getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      }
+
+      function renderMoods() {
+        const container = document.getElementById("moodSelector");
+        const filterMood = document.getElementById("filterMoodSelect");
+        container.innerHTML = "";
+        filterMood.innerHTML = '<option value="all">All Moods</option>';
+        MOODS.forEach(([name, color]) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "mood-pill" + (name === selectedMood ? " active" : "");
+          pill.innerHTML = `<span class="dot" style="background:${color}"></span>${name}`;
+          pill.addEventListener("click", () => {
+            selectedMood = name;
+            renderMoods();
+          });
+          container.appendChild(pill);
+
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          filterMood.appendChild(opt);
+        });
+      }
+
+      function renderCollage() {
+        const box = document.getElementById("photoCollage");
+        box.className = `collage c-${Math.max(1, currentPhotos.length)}`;
+        box.innerHTML = "";
+        currentPhotos.forEach((src, idx) => {
+          const tile = document.createElement("div");
+          tile.className = "photo-tile";
+          tile.innerHTML = `<img src="${src}" alt="Memory ${idx + 1}" /><button type="button" aria-label="Remove photo">&times;</button>`;
+          tile.querySelector("button").addEventListener("click", () => {
+            currentPhotos.splice(idx, 1);
+            renderCollage();
+          });
+          box.appendChild(tile);
+        });
+      }
+
+      async function loadDate(iso) {
+        currentDate = iso;
+        const [y] = iso.split("-").map(Number);
+        const totalDays = isLeapYear(y) ? 366 : 365;
+        document.getElementById("dayProgressText").textContent = `Day ${dayOfYear(iso)} of ${totalDays} · ${iso}`;
+        document.getElementById("entryDateInput").value = iso;
+
+        const entry = await getEntry(iso);
+        document.getElementById("entryText").value = entry ? entry.text || "" : "";
+        selectedMood = entry && entry.mood ? entry.mood : "Grateful";
+        currentPhotos = entry && Array.isArray(entry.photos) ? [...entry.photos] : [];
+        currentFavorite = Boolean(entry && entry.isFavorite);
+        updateFavBtn();
+        updateCharCount();
+        renderMoods();
+        renderCollage();
+        updateOnThisDay();
+      }
+
+      function updateFavBtn() {
+        const btn = document.getElementById("favToggleBtn");
+        btn.innerHTML = (currentFavorite ? "&#9733;" : "&#9734;") + " Favorite";
+      }
+      function updateCharCount() {
+        const len = document.getElementById("entryText").value.length;
+        document.getElementById("charCount").textContent = `${len} / 140`;
+      }
+
+      async function updateOnThisDay() {
+        const all = await getAllEntries();
+        const suffix = currentDate.slice(5);
+        const match = all.find((e) => e.date !== currentDate && e.date.slice(5) === suffix && e.text);
+        const el = document.getElementById("onThisDayText");
+        el.textContent = match
+          ? `On This Day (${match.date}): "${match.text}"`
+          : "On This Day: No past entry on this date yet.";
+      }
+
+      function compressImage(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 1000;
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width > height) {
+                  height = Math.round((height * maxSide) / width);
+                  width = maxSide;
+                } else {
+                  width = Math.round((width * maxSide) / height);
+                  height = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL("image/jpeg", 0.78));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function saveCurrentEntry() {
+        const entry = {
+          date: currentDate,
+          text: document.getElementById("entryText").value.trim(),
+          mood: selectedMood,
+          photos: currentPhotos.slice(0, 4),
+          isFavorite: currentFavorite,
+          updatedAt: Date.now()
+        };
+        await putEntry(entry);
+        document.getElementById("saveStatus").textContent = "Saved";
+        updateOnThisDay();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+        if (tabName === "timeline") renderTimeline();
+        if (tabName === "calendar") renderCalendar();
+        if (tabName === "insights") renderInsights();
+      }
+
+      async function renderTimeline() {
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const mode = document.getElementById("filterModeSelect").value;
+        const moodFilter = document.getElementById("filterMoodSelect").value;
+        const all = (await getAllEntries()).sort((a, b) => b.date.localeCompare(a.date));
+        const filtered = all.filter((e) => {
+          if (query && !(e.text || "").toLowerCase().includes(query)) return false;
+          if (mode === "favorites" && !e.isFavorite) return false;
+          if (mode === "photos" && (!e.photos || e.photos.length === 0)) return false;
+          if (moodFilter !== "all" && e.mood !== moodFilter) return false;
+          return true;
+        });
+
+        document.getElementById("timelineCount").textContent = `${filtered.length} entry(ies)`;
+        const list = document.getElementById("timelineList");
+        list.innerHTML = "";
+        filtered.forEach((e) => {
+          const moodObj = MOODS.find(([m]) => m === e.mood) || ["Grateful", "#C85A32"];
+          const item = document.createElement("div");
+          item.className = "timeline-item";
+          item.innerHTML = `
+            <div class="timeline-head">
+              <strong>${e.date} ${e.isFavorite ? "&#9733;" : ""}</strong>
+              <span class="mood-pill"><span class="dot" style="background:${moodObj[1]}"></span>${moodObj[0]}</span>
+            </div>
+            <p style="margin:0 0 8px;">${escapeHtml(e.text || "")}</p>
+            <button type="button" class="ghost">Edit</button>
+          `;
+          item.querySelector("button").addEventListener("click", async () => {
+            await loadDate(e.date);
+            switchTab("today");
+          });
+          list.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function renderCalendar() {
+        const entries = await getAllEntries();
+        const byDate = new Map(entries.map((e) => [e.date, e]));
+        const moodMap = new Map(MOODS);
+        const container = document.getElementById("calendarContainer");
+        const y = calCursor.getFullYear();
+        const m = calCursor.getMonth();
+
+        if (calYearMode) {
+          document.getElementById("calendarTitle").textContent = `${y} Year Grid (${isLeapYear(y) ? 366 : 365} days)`;
+          const grid = document.createElement("div");
+          grid.className = "year-grid";
+          const start = new Date(y, 0, 1);
+          const end = new Date(y + 1, 0, 1);
+          for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+            const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            const e = byDate.get(iso);
+            const sq = document.createElement("button");
+            sq.type = "button";
+            sq.className = "year-sq";
+            sq.title = iso;
+            if (e && moodMap.has(e.mood)) sq.style.background = moodMap.get(e.mood);
+            sq.addEventListener("click", async () => {
+              await loadDate(iso);
+              switchTab("today");
+            });
+            grid.appendChild(sq);
+          }
+          container.innerHTML = "";
+          container.appendChild(grid);
+          return;
+        }
+
+        document.getElementById("calendarTitle").textContent = calCursor.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const grid = document.createElement("div");
+        grid.className = "cal-grid";
+        for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const e = byDate.get(iso);
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cal-cell";
+          cell.textContent = day;
+          if (e && moodMap.has(e.mood)) {
+            cell.style.background = moodMap.get(e.mood);
+            cell.style.color = "#fff";
+          }
+          cell.addEventListener("click", async () => {
+            await loadDate(iso);
+            switchTab("today");
+          });
+          grid.appendChild(cell);
+        }
+        container.innerHTML = "";
+        container.appendChild(grid);
+      }
+
+      async function renderInsights() {
+        const entries = await getAllEntries();
+        const favs = entries.filter((e) => e.isFavorite).length;
+        const photos = entries.reduce((sum, e) => sum + ((e.photos && e.photos.length) || 0), 0);
+        document.getElementById("statsGrid").innerHTML = `
+          <div class="stat"><div class="num">${entries.length}</div><div class="lbl">Saved Days</div></div>
+          <div class="stat"><div class="num">${favs}</div><div class="lbl">Favorites</div></div>
+          <div class="stat"><div class="num">${photos}</div><div class="lbl">Photos</div></div>
+        `;
+        const counts = Object.fromEntries(MOODS.map(([m]) => [m, 0]));
+        entries.forEach((e) => { if (counts[e.mood] !== undefined) counts[e.mood]++; });
+        const max = Math.max(1, ...Object.values(counts));
+        const bars = document.getElementById("moodBars");
+        bars.innerHTML = "";
+        MOODS.forEach(([name]) => {
+          const c = counts[name];
+          const row = document.createElement("div");
+          row.className = "bar-row";
+          row.innerHTML = `<span>${name}</span><div class="bar-track"><div class="bar-fill" style="width:${(c / max) * 100}%"></div></div><span>${c}</span>`;
+          bars.appendChild(row);
+        });
+      }
+
+      function initQuote() {
+        const idx = dayOfYear(todayISO()) % QUOTES.length;
+        document.getElementById("quoteText").textContent = QUOTES[idx];
+        document.getElementById("refreshQuoteBtn").addEventListener("click", () => {
+          const next = Math.floor(Math.random() * QUOTES.length);
+          document.getElementById("quoteText").textContent = QUOTES[next];
+        });
+        document.getElementById("copyQuoteBtn").addEventListener("click", () => {
+          navigator.clipboard?.writeText(document.getElementById("quoteText").textContent);
+        });
+        document.getElementById("bookmarkQuoteBtn").addEventListener("click", () => {
+          saveMeta("bookmarkedQuote", document.getElementById("quoteText").textContent);
+          document.getElementById("proStatus").textContent = "Quote bookmarked.";
+        });
+      }
+
+      function shiftDate(delta) {
+        const [y, m, d] = currentDate.split("-").map(Number);
+        const dt = new Date(y, m - 1, d + delta);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+        loadDate(iso);
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        initQuote();
+        renderMoods();
+
+        db = await openDB();
+        const savedTheme = await getMeta("theme");
+        applyTheme(savedTheme || "linen");
+
+        const pin = await getMeta("pin");
+        if (pin) {
+          document.getElementById("lockScreen").classList.add("show");
+        }
+
+        document.getElementById("unlockBtn").addEventListener("click", async () => {
+          const entered = document.getElementById("unlockPinInput").value;
+          const stored = await getMeta("pin");
+          if (entered === stored) {
+            document.getElementById("lockScreen").classList.remove("show");
+            document.getElementById("unlockError").textContent = "";
+          } else {
+            document.getElementById("unlockError").textContent = "Incorrect PIN.";
+          }
+        });
+        document.getElementById("lockNowBtn").addEventListener("click", async () => {
+          const stored = await getMeta("pin");
+          if (!stored) {
+            alert("Set a 4-digit PIN in the Pro tab first.");
+            switchTab("pro");
+            return;
+          }
+          document.getElementById("unlockPinInput").value = "";
+          document.getElementById("lockScreen").classList.add("show");
+        });
+
+        document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+        document.getElementById("entryText").addEventListener("input", updateCharCount);
+        document.getElementById("entryDateInput").addEventListener("change", (e) => e.target.value && loadDate(e.target.value));
+        document.getElementById("prevDayBtn").addEventListener("click", () => shiftDate(-1));
+        document.getElementById("nextDayBtn").addEventListener("click", () => shiftDate(1));
+        document.getElementById("jumpTodayBtn").addEventListener("click", () => loadDate(todayISO()));
+        document.getElementById("favToggleBtn").addEventListener("click", () => {
+          currentFavorite = !currentFavorite;
+          updateFavBtn();
+        });
+        document.getElementById("saveEntryBtn").addEventListener("click", saveCurrentEntry);
+
+        document.getElementById("photoInput").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []).slice(0, 4 - currentPhotos.length);
+          for (const f of files) {
+            currentPhotos.push(await compressImage(f));
+          }
+          renderCollage();
+          e.target.value = "";
+        });
+
+        document.getElementById("voiceBtn").addEventListener("click", () => {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) return alert("Voice dictation is not supported in this browser.");
+          const rec = new SR();
+          rec.onresult = (ev) => {
+            const transcript = ev.results[0][0].transcript;
+            const ta = document.getElementById("entryText");
+            ta.value = (ta.value + " " + transcript).trim().slice(0, 140);
+            updateCharCount();
+          };
+          rec.start();
+        });
+
+        document.getElementById("shareCardBtn").addEventListener("click", () => {
+          const txt = document.getElementById("entryText").value.trim() || "Grateful today.";
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1350;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#F7F3EC";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--text").trim() || "#221E1A";
+          ctx.font = "bold 44px sans-serif";
+          ctx.fillText(`OneLine · ${currentDate}`, 80, 140);
+          ctx.font = "46px serif";
+          ctx.fillText(txt.slice(0, 70), 80, 560);
+          if (txt.length > 70) ctx.fillText(txt.slice(70, 140), 80, 625);
+          const link = document.createElement("a");
+          link.download = `oneline-${currentDate}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById("searchInput").addEventListener("input", renderTimeline);
+        document.getElementById("filterModeSelect").addEventListener("change", renderTimeline);
+        document.getElementById("filterMoodSelect").addEventListener("change", renderTimeline);
+
+        document.getElementById("calPrevBtn").addEventListener("click", () => {
+          calCursor.setFullYear(calCursor.getFullYear() + (calYearMode ? -1 : 0), calCursor.getMonth() + (calYearMode ? 0 : -1), 1);
+          renderCalendar();
+        });
+        document.getElementById("calNextBtn").addEventListener("click", () => {
+          calCursor.setFullYear(calCursor.getFullYear() + (calYearMode ? 1 : 0), calCursor.getMonth() + (calYearMode ? 0 : 1), 1);
+          renderCalendar();
+        });
+        document.getElementById("calModeToggleBtn").addEventListener("click", (e) => {
+          calYearMode = !calYearMode;
+          e.target.textContent = calYearMode ? "Month View" : "Year View";
+          renderCalendar();
+        });
+
+        document.getElementById("yearReviewBtn").addEventListener("click", async () => {
+          const entries = await getAllEntries();
+          alert(`Year in Review: ${entries.length} entries saved.`);
+        });
+
+        document.getElementById("savePinBtn").addEventListener("click", () => {
+          const v = document.getElementById("pinSetupInput").value.trim();
+          if (!/^\d{4}$/.test(v)) return alert("Enter a 4-digit PIN.");
+          saveMeta("pin", v);
+          document.getElementById("proStatus").textContent = "PIN saved.";
+        });
+        document.getElementById("clearPinBtn").addEventListener("click", () => {
+          saveMeta("pin", null);
+          document.getElementById("proStatus").textContent = "PIN disabled.";
+        });
+
+        document.getElementById("toggleReminderBtn").addEventListener("click", async () => {
+          const time = document.getElementById("reminderTimeInput").value;
+          saveMeta("reminderTime", time);
+          document.getElementById("reminderBannerText").textContent = `Daily reminder set for ${time}.`;
+          document.getElementById("reminderBanner").classList.add("show");
+          document.getElementById("proStatus").textContent = `Reminder set for ${time}.`;
+        });
+        document.getElementById("dismissReminderBtn").addEventListener("click", () => {
+          document.getElementById("reminderBanner").classList.remove("show");
+        });
+
+        async function exportBackup() {
+          const entries = await getAllEntries();
+          const payload = { app: "OneLine", exportedAt: new Date().toISOString(), entries };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `oneline-backup-${todayISO()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+        document.getElementById("exportJsonBtn").addEventListener("click", exportBackup);
+        document.getElementById("quickBackupBtn").addEventListener("click", exportBackup);
+
+        document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const data = JSON.parse(await file.text());
+            const list = Array.isArray(data.entries) ? data.entries : [];
+            for (const entry of list) {
+              if (entry && entry.date) await putEntry(entry);
+            }
+            document.getElementById("proStatus").textContent = `Restored ${list.length} entries.`;
+            await loadDate(currentDate);
+          } catch {
+            document.getElementById("proStatus").textContent = "Invalid JSON backup file.";
+          }
+          e.target.value = "";
+        });
+
+        await loadDate(todayISO());
+      });
+    })();
+  </script>
+</body>
+</html>
