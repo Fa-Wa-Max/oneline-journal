@@ -479,17 +479,33 @@
     </section>
 
     <!-- CALENDAR TAB -->
+    <!-- CALENDAR TAB -->
     <section id="tab-calendar" class="tab-panel hidden">
       <div class="card">
         <div class="date-nav">
           <h2 id="calendarTitle" style="margin:0;">Calendar</h2>
           <div class="group">
-            <button id="calPrevBtn" class="ghost">&lt;</button>
-            <button id="calNextBtn" class="ghost">&gt;</button>
-            <button id="calModeToggleBtn" class="ghost">Year View</button>
+            <button id="calPrevBtn" type="button" class="ghost">&lt;</button>
+            <button id="calNextBtn" type="button" class="ghost">&gt;</button>
+            <button id="calModeToggleBtn" type="button" class="ghost">Year View</button>
           </div>
         </div>
+
         <div id="calendarContainer"></div>
+
+        <div id="cal-editor" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          <h3 id="cal-selected-date" style="margin:0 0 10px;">Select a date</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="cal-type">
+              <option value="Event">Event</option>
+              <option value="Reminder">Reminder</option>
+              <option value="Note">Note</option>
+            </select>
+            <input id="cal-input" type="text" placeholder="Add event, reminder, or note..." style="flex:1;min-width:220px;" />
+            <button id="cal-add" type="button" class="primary">Save</button>
+          </div>
+          <ul id="cal-items" style="margin:12px 0 0;padding-left:18px;"></ul>
+        </div>
       </div>
     </section>
 
@@ -836,6 +852,39 @@
         return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       }
 
+      const PLANNER_STORAGE_KEY = "oneline_calendar_events_v1";
+      let selectedPlanDate = todayISO();
+      let plannerItems = JSON.parse(localStorage.getItem(PLANNER_STORAGE_KEY) || "{}");
+
+      function savePlannerItems() {
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerItems));
+      }
+
+      function renderPlanEditor() {
+        const heading = document.getElementById("cal-selected-date");
+        const listEl = document.getElementById("cal-items");
+        if (!heading || !listEl) return;
+        heading.textContent = `Plans for ${selectedPlanDate}`;
+        const entries = plannerItems[selectedPlanDate] || [];
+        listEl.innerHTML = "";
+        entries.forEach((entry, idx) => {
+          const li = document.createElement("li");
+          li.style.marginBottom = "6px";
+          li.appendChild(document.createTextNode(`[${entry.type}] ${entry.text} `));
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "Remove";
+          del.onclick = () => {
+            entries.splice(idx, 1);
+            if (!entries.length) delete plannerItems[selectedPlanDate];
+            savePlannerItems();
+            renderCalendar();
+          };
+          li.appendChild(del);
+          listEl.appendChild(li);
+        });
+      }
+
       async function renderCalendar() {
         const entries = await getAllEntries();
         const byDate = new Map(entries.map((e) => [e.date, e]));
@@ -858,14 +907,15 @@
             sq.className = "year-sq";
             sq.title = iso;
             if (e && moodMap.has(e.mood)) sq.style.background = moodMap.get(e.mood);
-            sq.addEventListener("click", async () => {
-              await loadDate(iso);
-              switchTab("today");
+            sq.addEventListener("click", () => {
+              selectedPlanDate = iso;
+              renderCalendar();
             });
             grid.appendChild(sq);
           }
           container.innerHTML = "";
           container.appendChild(grid);
+          renderPlanEditor();
           return;
         }
 
@@ -878,24 +928,36 @@
         for (let day = 1; day <= daysInMonth; day++) {
           const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
           const e = byDate.get(iso);
+          const plans = plannerItems[iso] || [];
           const cell = document.createElement("button");
           cell.type = "button";
           cell.className = "cal-cell";
-          cell.textContent = day;
+          cell.style.minHeight = "74px";
+          cell.style.border = iso === selectedPlanDate ? "2px solid var(--accent)" : "1px solid var(--border)";
           if (e && moodMap.has(e.mood)) {
             cell.style.background = moodMap.get(e.mood);
             cell.style.color = "#fff";
           }
-          cell.addEventListener("click", async () => {
-            await loadDate(iso);
-            switchTab("today");
+          const top = document.createElement("strong");
+          top.textContent = String(day);
+          cell.appendChild(top);
+          if (plans.length) {
+            const preview = document.createElement("div");
+            preview.style.fontSize = "0.72rem";
+            preview.style.marginTop = "4px";
+            preview.textContent = plans.slice(0, 2).map((p) => `• ${p.text}`).join(" · ");
+            cell.appendChild(preview);
+          }
+          cell.addEventListener("click", () => {
+            selectedPlanDate = iso;
+            renderCalendar();
           });
           grid.appendChild(cell);
         }
         container.innerHTML = "";
         container.appendChild(grid);
+        renderPlanEditor();
       }
-
       async function renderInsights() {
         const entries = await getAllEntries();
         const favs = entries.filter((e) => e.isFavorite).length;
