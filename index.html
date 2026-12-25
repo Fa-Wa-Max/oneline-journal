@@ -479,7 +479,6 @@
     </section>
 
     <!-- CALENDAR TAB -->
-    <!-- CALENDAR TAB -->
     <section id="tab-calendar" class="tab-panel hidden">
       <div class="card">
         <div class="date-nav">
@@ -489,9 +488,23 @@
             <button id="calNextBtn" type="button" class="ghost">&gt;</button>
             <button id="calModeToggleBtn" type="button" class="ghost">Year View</button>
           </div>
-        </div>
-
         <div id="calendarContainer"></div>
+
+        <div id="cal-editor" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          <h3 id="cal-selected-date" style="margin:0 0 10px;">Select a date</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="cal-type">
+              <option value="Event">Event</option>
+              <option value="Reminder">Reminder</option>
+              <option value="Note">Note</option>
+            </select>
+            <input id="cal-input" type="text" placeholder="Add event, reminder, or note..." style="flex:1;min-width:220px;" />
+            <button id="cal-add" type="button" class="primary">Save</button>
+          </div>
+          <ul id="cal-items" style="margin:12px 0 0;padding-left:18px;"></ul>
+        </div>
+      </div>
+    </section>
 
         <div id="cal-editor" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
           <h3 id="cal-selected-date" style="margin:0 0 10px;">Select a date</h3>
@@ -1113,7 +1126,17 @@
           e.target.textContent = calYearMode ? "Month View" : "Year View";
           renderCalendar();
         });
-
+document.getElementById("cal-add").addEventListener("click", () => {
+          const inputEl = document.getElementById("cal-input");
+          const typeEl = document.getElementById("cal-type");
+          const text = inputEl.value.trim();
+          if (!text) return;
+          plannerItems[selectedPlanDate] = plannerItems[selectedPlanDate] || [];
+          plannerItems[selectedPlanDate].push({ type: typeEl.value, text });
+          inputEl.value = "";
+          savePlannerItems();
+          renderCalendar();
+        });
         document.getElementById("yearReviewBtn").addEventListener("click", async () => {
           const entries = await getAllEntries();
           alert(`Year in Review: ${entries.length} entries saved.`);
