@@ -1095,18 +1095,20 @@
           e.target.textContent = calYearMode ? "Month View" : "Year View";
           renderCalendar();
         });
-document.getElementById("cal-add").addEventListener("click", () => {
-          const inputEl = document.getElementById("cal-input");
-          const typeEl = document.getElementById("cal-type");
-          const text = inputEl.value.trim();
-          if (!text) return;
-          plannerItems[selectedPlanDate] = plannerItems[selectedPlanDate] || [];
-          plannerItems[selectedPlanDate].push({ type: typeEl.value, text });
-          inputEl.value = "";
-          savePlannerItems();
-          renderCalendar();
-        });
-        document.getElementById("yearReviewBtn").addEventListener("click", async () => {
+const calAddBtn = document.getElementById("cal-add");
+        if (calAddBtn) {
+          calAddBtn.addEventListener("click", () => {
+            const inputEl = document.getElementById("cal-input");
+            const typeEl = document.getElementById("cal-type");
+            const text = inputEl?.value.trim();
+            if (!text) return;
+            plannerItems[selectedPlanDate] = plannerItems[selectedPlanDate] || [];
+            plannerItems[selectedPlanDate].push({ type: typeEl?.value || "Event", text });
+            if (inputEl) inputEl.value = "";
+            savePlannerItems();
+            renderCalendar();
+          });
+        }        document.getElementById("yearReviewBtn").addEventListener("click", async () => {
           const entries = await getAllEntries();
           alert(`Year in Review: ${entries.length} entries saved.`);
         });
