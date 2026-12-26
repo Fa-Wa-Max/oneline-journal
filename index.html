@@ -550,6 +550,7 @@
     </section>
 
     <!-- CALENDAR TAB -->
+    <!-- CALENDAR TAB -->
     <section id="tab-calendar" class="tab-panel hidden">
       <div class="card">
         <div class="date-nav">
@@ -559,11 +560,55 @@
             <button id="calNextBtn" type="button" class="ghost">&gt;</button>
             <button id="calModeToggleBtn" type="button" class="ghost">Year View</button>
           </div>
-          </div>
-        <div id="calendarContainer"></div>
         </div>
- </section>
-       
+
+        <div class="binder-spread">
+          <div>
+            <div id="calendarContainer"></div>
+          </div>
+
+          <aside class="binder-side">
+            <div id="cal-editor">
+              <h3 id="cal-selected-date" style="margin:0 0 10px;">Select a date</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <select id="cal-type">
+                  <option value="Event">Event</option>
+                  <option value="Reminder">Reminder</option>
+                  <option value="Note">Note</option>
+                  <option value="Sticky">Sticky</option>
+                </select>
+                <select id="cal-icon" aria-label="Sticker">
+                  <option value="">No sticker</option>
+                  <option value="✨">✨</option>
+                  <option value="🎂">🎂</option>
+                  <option value="🩺">🩺</option>
+                  <option value="💜">💜</option>
+                  <option value="📞">📞</option>
+                  <option value="🛍️">🛍️</option>
+                  <option value="💵">💵</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <input id="cal-input" type="text" placeholder="Add plan, reminder, or note..." style="flex:1;min-width:0;" />
+                <button id="cal-add" type="button" class="primary">Save</button>
+              </div>
+              <ul id="cal-items" style="margin:10px 0 14px;padding-left:18px;"></ul>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+
+            <h3 style="margin:0 0 8px;">Goals</h3>
+            <div id="monthGoalsList"></div>
+            <button id="addMonthGoalBtn" type="button" class="ghost" style="width:100%;margin-top:4px;">+ Add Goal</button>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+
+            <label for="monthNotesInput" class="small" style="display:block;margin-bottom:6px;">Notes</label>
+            <textarea id="monthNotesInput" style="min-height:84px;" placeholder="Focus, wins, reminders..."></textarea>
+          </aside>
+        </div>
+      </div>
+    </section>       
     <!-- INSIGHTS TAB -->
     <section id="tab-insights" class="tab-panel hidden">
       <div class="card">
@@ -914,8 +959,27 @@
       function savePlannerItems() {
         localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerItems));
       }
+function savePlannerItems() {
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerItems));
+      }
 
-      function renderPlanEditor() {
+      const PLANNER_MONTH_KEY = "oneline_planner_month_v1";
+      let plannerMonthData = JSON.parse(localStorage.getItem(PLANNER_MONTH_KEY) || "{}");
+
+      function monthKeyFromISO(iso) {
+        return iso.slice(0, 7);
+      }
+      function getMonthData(ym) {
+        if (!plannerMonthData[ym]) {
+          plannerMonthData[ym] = { goals: [], notes: "" };
+        }
+        return plannerMonthData[ym];
+      }
+      function savePlannerMonthData() {
+        localStorage.setItem(PLANNER_MONTH_KEY, JSON.stringify(plannerMonthData));
+      }
+
+          function renderPlanEditor() {
         const heading = document.getElementById("cal-selected-date");
         const listEl = document.getElementById("cal-items");
         if (!heading || !listEl) return;
@@ -927,7 +991,7 @@
           li.style.marginBottom = "6px";
           li.appendChild(document.createTextNode(`[${entry.type}] ${entry.text} `));
           const del = document.createElement("button");
-          del.type = "button";
+          li.appendChild(document.createTextNode(`${entry.icon ? entry.icon + " " : ""}[${entry.type}] ${entry.text} `));
           del.textContent = "Remove";
           del.onclick = () => {
             entries.splice(idx, 1);
@@ -939,7 +1003,16 @@
           listEl.appendChild(li);
         });
       }
+        renderMonthSidebar();
+      }
 
+      renderMonthSidebar();
+
+      function renderMonthSidebar() {
+        // paste the full renderMonthSidebar function here
+      }
+
+      async function renderCalendar() {
       async function renderCalendar() {
         const entries = await getAllEntries();
         const byDate = new Map(entries.map((e) => [e.date, e]));
