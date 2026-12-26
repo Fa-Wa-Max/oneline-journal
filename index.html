@@ -369,6 +369,77 @@
     .hidden { display: none !important; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .small { font-size: 0.85rem; color: var(--muted); }
+    @media (min-width: 860px) {
+      .app:has(#tab-calendar:not(.hidden)) {
+        max-width: 1080px;
+      }
+    }
+    .binder-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      position: relative;
+    }
+    @media (min-width: 860px) {
+      .binder-spread {
+        grid-template-columns: minmax(0, 1.75fr) minmax(270px, 1fr);
+        gap: 30px;
+        align-items: start;
+      }
+      .binder-spread::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 8px;
+        left: calc(63.4%);
+        width: 12px;
+        background: radial-gradient(circle at 50% 10px, #d4a84f 4px, transparent 5px) repeat-y;
+        background-size: 12px 34px;
+        pointer-events: none;
+      }
+    }
+    .binder-side {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .binder-cell-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .binder-pill {
+      display: block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .binder-sticky {
+      background: #FFF3C4;
+      color: #2B241C;
+      border-left-color: #D49B35;
+      border-top: 3px solid #C89B6E;
+    }
+    .goal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .goal-row input[type="text"] {
+      flex: 1;
+      padding: 5px 8px;
+      background: var(--surface-2);
+    }
   </style>
 </head>
 <body>
