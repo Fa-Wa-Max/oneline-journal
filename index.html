@@ -550,7 +550,7 @@
     </section>
 
     <!-- CALENDAR TAB -->
-    <!-- CALENDAR TAB -->
+
     <section id="tab-calendar" class="tab-panel hidden">
       <div class="card">
         <div class="date-nav">
@@ -959,9 +959,6 @@
       function savePlannerItems() {
         localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerItems));
       }
-function savePlannerItems() {
-        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerItems));
-      }
 
       const PLANNER_MONTH_KEY = "oneline_planner_month_v1";
       let plannerMonthData = JSON.parse(localStorage.getItem(PLANNER_MONTH_KEY) || "{}");
@@ -979,7 +976,60 @@ function savePlannerItems() {
         localStorage.setItem(PLANNER_MONTH_KEY, JSON.stringify(plannerMonthData));
       }
 
-          function renderPlanEditor() {
+      function renderMonthSidebar() {
+        const ym = monthKeyFromISO(selectedPlanDate);
+        const data = getMonthData(ym);
+        const goalsList = document.getElementById("monthGoalsList");
+        const notesInput = document.getElementById("monthNotesInput");
+
+        if (goalsList) {
+          goalsList.innerHTML = "";
+          data.goals.forEach((goal, idx) => {
+            const row = document.createElement("div");
+            row.className = "goal-row";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = Boolean(goal.done);
+            cb.addEventListener("change", () => {
+              goal.done = cb.checked;
+              savePlannerMonthData();
+            });
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = goal.text || "";
+            input.placeholder = "Monthly goal...";
+            input.addEventListener("input", () => {
+              goal.text = input.value;
+              savePlannerMonthData();
+            });
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "ghost";
+            del.textContent = "×";
+            del.addEventListener("click", () => {
+              data.goals.splice(idx, 1);
+              savePlannerMonthData();
+              renderMonthSidebar();
+            });
+
+            row.append(cb, input, del);
+            goalsList.appendChild(row);
+          });
+        }
+
+        if (notesInput) {
+          notesInput.value = data.notes || "";
+          notesInput.oninput = () => {
+            data.notes = notesInput.value;
+            savePlannerMonthData();
+          };
+        }
+      }
+
+      function renderPlanEditor() {
         const heading = document.getElementById("cal-selected-date");
         const listEl = document.getElementById("cal-items");
         if (!heading || !listEl) return;
@@ -989,9 +1039,9 @@ function savePlannerItems() {
         entries.forEach((entry, idx) => {
           const li = document.createElement("li");
           li.style.marginBottom = "6px";
-          li.appendChild(document.createTextNode(`[${entry.type}] ${entry.text} `));
-          const del = document.createElement("button");
           li.appendChild(document.createTextNode(`${entry.icon ? entry.icon + " " : ""}[${entry.type}] ${entry.text} `));
+          const del = document.createElement("button");
+          del.type = "button";
           del.textContent = "Remove";
           del.onclick = () => {
             entries.splice(idx, 1);
@@ -1002,16 +1052,86 @@ function savePlannerItems() {
           li.appendChild(del);
           listEl.appendChild(li);
         });
-      }
         renderMonthSidebar();
       }
 
-      renderMonthSidebar();
+      async function renderCalendar() {
+        const entries = await getAllEntries();
+        const byDate = new Map(entries.map((e) => [e.date, e]));
+        const moodMap = new Map(MOODS);
+        const container = document.getElementById("calendarContainer");
+        const y = calCursor.getFullYear();
+        const m = calCursor.getMonth();
 
-      function renderMonthSidebar() {
-        // paste the full renderMonthSidebar function here
+        if (calYearMode) {
+          document.getElementById("calendarTitle").textContent = `${y} Year Grid (${isLeapYear(y) ? 366 : 365} days)`;
+          const grid = document.createElement("div");
+          grid.className = "year-grid";
+          const start = new Date(y, 0, 1);
+          const end = new Date(y + 1, 0, 1);
+          for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+            const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            const e = byDate.get(iso);
+            const sq = document.createElement("button");
+            sq.type = "button";
+            sq.className = "year-sq";
+            sq.title = iso;
+            if (e && moodMap.has(e.mood)) sq.style.background = moodMap.get(e.mood);
+            sq.addEventListener("click", () => {
+              selectedPlanDate = iso;
+              renderCalendar();
+            });
+            grid.appendChild(sq);
+          }
+          container.innerHTML = "";
+          container.appendChild(grid);
+          renderPlanEditor();
+          return;
+        }
+
+        document.getElementById("calendarTitle").textContent = calCursor.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const grid = document.createElement("div");
+        grid.className = "cal-grid";
+        for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement("div"));
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const e = byDate.get(iso);
+          const plans = plannerItems[iso] || [];
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cal-cell";
+          cell.style.minHeight = "74px";
+          cell.style.border = iso === selectedPlanDate ? "2px solid var(--accent)" : "1px solid var(--border)";
+          if (e && moodMap.has(e.mood)) {
+            cell.style.background = moodMap.get(e.mood);
+            cell.style.color = "#fff";
+          }
+          const head = document.createElement("div");
+          head.className = "binder-cell-head";
+          const top = document.createElement("strong");
+          top.textContent = String(day);
+          head.appendChild(top);
+          cell.appendChild(head);
+
+          plans.slice(0, 2).forEach((p) => {
+            const pill = document.createElement("span");
+            pill.className = "binder-pill" + (p.type === "Sticky" ? " binder-sticky" : "");
+            pill.textContent = `${p.icon ? p.icon + " " : ""}${p.text}`;
+            cell.appendChild(pill);
+          });
+
+          cell.addEventListener("click", () => {
+            selectedPlanDate = iso;
+            renderCalendar();
+          });
+          grid.appendChild(cell);
+        }
+        container.innerHTML = "";
+        container.appendChild(grid);
+        renderPlanEditor();
       }
-
       async function renderCalendar() {
       async function renderCalendar() {
         const entries = await getAllEntries();
@@ -1246,18 +1366,32 @@ const calAddBtn = document.getElementById("cal-add");
           calAddBtn.addEventListener("click", () => {
             const inputEl = document.getElementById("cal-input");
             const typeEl = document.getElementById("cal-type");
+            const iconEl = document.getElementById("cal-icon");
             const text = inputEl?.value.trim();
             if (!text) return;
             plannerItems[selectedPlanDate] = plannerItems[selectedPlanDate] || [];
-            plannerItems[selectedPlanDate].push({ type: typeEl?.value || "Event", text });
+            plannerItems[selectedPlanDate].push({
+              type: typeEl?.value || "Event",
+              icon: iconEl?.value || "",
+              text
+            });
             if (inputEl) inputEl.value = "";
+            if (iconEl) iconEl.value = "";
             savePlannerItems();
             renderCalendar();
           });
-        }        document.getElementById("yearReviewBtn").addEventListener("click", async () => {
-          const entries = await getAllEntries();
-          alert(`Year in Review: ${entries.length} entries saved.`);
-        });
+        }
+
+        const addGoalBtn = document.getElementById("addMonthGoalBtn");
+        if (addGoalBtn) {
+          addGoalBtn.addEventListener("click", () => {
+            const ym = monthKeyFromISO(selectedPlanDate);
+            const data = getMonthData(ym);
+            data.goals.push({ text: "", done: false });
+            savePlannerMonthData();
+            renderMonthSidebar();
+          });
+        }
 
         document.getElementById("savePinBtn").addEventListener("click", () => {
           const v = document.getElementById("pinSetupInput").value.trim();
