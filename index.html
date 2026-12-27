@@ -575,6 +575,8 @@ html[data-theme="garden"] {
   --muted: #6f6259;
   --border: #b8cfc2;
   --accent: #d99b8c;
+  --surface-2: #e7f0ea;
+  --accent-soft: rgba(217, 155, 140, 0.18);
 }
 
 /* Subtle floral wash across pages */
@@ -873,7 +875,7 @@ body.cover-open .bottom-nav {
         parchment: "#8C5A2B",
         slate: "#2F5D73",
         rose: "#A64D4A",
-        obsidian: "#E08A5A"
+        obsidian: "#E08A5A",
         garden: "#d99b8c"
       };
       const VALID_THEMES = new Set(Object.keys(THEME_COLORS));
@@ -1407,6 +1409,7 @@ body.cover-open .bottom-nav {
         function setCoverOpen(open) {
           if (!coverScreen) return;
           coverScreen.classList.toggle("hidden", !open);
+          document.body.classList.toggle("cover-open", open);
         }
 
         const skipCover = localStorage.getItem(SKIP_COVER_KEY) === "1";
