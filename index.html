@@ -480,6 +480,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow-y: auto;
       background:
         radial-gradient(circle at 18% 20%, var(--accent-soft), transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(212, 168, 79, 0.16), transparent 48%),
@@ -586,6 +587,13 @@ body[data-bg="floral"] {
     radial-gradient(circle at 74% 80%, rgba(252, 244, 207, 0.65) 0 5px, transparent 6px);
   background-size: 160px 160px;
 }  
+    body.cover-open {
+  overflow: hidden;
+  height: 100vh;
+}
+body.cover-open .bottom-nav {
+  display: none;
+}
   </style>
 </head>
 <body>
