@@ -1043,6 +1043,7 @@ function applyMonthlyFloral(dateISO) {
 
       async function loadDate(iso) {
         currentDate = iso;
+        applyMonthlyFloral(iso);
         const [y] = iso.split("-").map(Number);
         const totalDays = isLeapYear(y) ? 366 : 365;
         document.getElementById("dayProgressText").textContent = `Day ${dayOfYear(iso)} of ${totalDays} · ${iso}`;
@@ -1412,10 +1413,12 @@ function applyMonthlyFloral(dateISO) {
           if (val === "clean") document.body.removeAttribute("data-bg");
           else document.body.setAttribute("data-bg", val);
           if (bgSelect) bgSelect.value = val;
+          if (val === "floral") applyMonthlyFloral(currentDate);
           localStorage.setItem(BG_KEY, val);
         }
         applyBg(localStorage.getItem(BG_KEY) || "grain");
         bgSelect?.addEventListener("change", (e) => applyBg(e.target.value));
+        applyMonthlyFloral(currentDate);
 
         const FONT_KEY = "oneline_font_v1";
         const fontSelect = document.getElementById("fontSelect");
