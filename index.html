@@ -6,6 +6,36 @@
   <title>OneLine — 365-Day Gratitude Journal</title>
   <meta name="theme-color" content="#C85A32" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  :root {
+      --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-entry: var(--font-body);
+    }
+    body {
+      font-family: var(--font-body);
+    }
+    .brand h1, .card h2, .card h3, .cover-title {
+      font-family: var(--font-display);
+    }
+    body[data-font="editorial"] {
+      --font-entry: "Fraunces", Georgia, serif;
+    }
+    body[data-font="script"] {
+      --font-entry: "Caveat", cursive;
+    }
+    body[data-font="clean"] {
+      --font-entry: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+    #entryText, .quote-text, .cover-quote, .timeline-item p {
+      font-family: var(--font-entry);
+    }
+    body[data-font="script"] #entryText {
+      font-size: 1.35rem;
+      line-height: 1.45;
+    }
   <style>
     :root, [data-theme="linen"] {
       --bg: #F7F3EC;
@@ -511,6 +541,26 @@
       color: var(--muted);
       cursor: pointer;
     }
+    body[data-bg="grain"] {
+      background-image:
+        radial-gradient(rgba(34, 30, 26, 0.045) 1px, transparent 0),
+        radial-gradient(circle at 15% 15%, var(--accent-soft), transparent 45%);
+      background-size: 18px 18px, 100% 100%;
+    }
+    body[data-bg="botanical"] {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(126, 159, 147, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(200, 90, 50, 0.14), transparent 45%);
+    }
+    body[data-bg="dusk"] {
+      background-image:
+        linear-gradient(160deg, rgba(141, 123, 156, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(224, 138, 90, 0.18), transparent 42%);
+    }
+    body[data-bg="dots"] {
+      background-image: radial-gradient(var(--border) 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+    }
   </style>
 </head>
 <body>
@@ -555,6 +605,20 @@
           <option value="rose">Terracotta Rose</option>
           <option value="obsidian">Obsidian Ink</option>
         </select>
+        </select>
+        <select id="bgSelect" aria-label="Background Texture">
+          <option value="clean">Clean Paper</option>
+          <option value="grain">Fine Grain</option>
+          <option value="botanical">Botanical Wash</option>
+          <option value="dusk">Dusk Glow</option>
+          <option value="dots">Dot Grid</option>
+        </select>
+        <select id="fontSelect" aria-label="Journal Font">
+          <option value="clean">Clean Sans</option>
+          <option value="editorial">Editorial Serif</option>
+          <option value="script">Handwriting</option>
+        </select>
+        <button id="openCoverBtn" type="button" class="ghost" title="Open Journal Cover">Cover</button>
         <button id="openCoverBtn" type="button" class="ghost" title="Open Journal Cover">Cover</button>
         <button id="quickBackupBtn" class="ghost" title="Export JSON Backup">Backup</button>
         <button id="lockNowBtn" class="ghost" title="Lock Journal">Lock</button>
@@ -1348,6 +1412,28 @@
         db = await openDB();
         const savedTheme = await getMeta("theme");
         applyTheme(savedTheme || "linen");
+        const BG_KEY = "oneline_bg_v1";
+        const bgSelect = document.getElementById("bgSelect");
+        function applyBg(bg) {
+          const val = bg || "clean";
+          if (val === "clean") document.body.removeAttribute("data-bg");
+          else document.body.setAttribute("data-bg", val);
+          if (bgSelect) bgSelect.value = val;
+          localStorage.setItem(BG_KEY, val);
+        }
+        applyBg(localStorage.getItem(BG_KEY) || "grain");
+        bgSelect?.addEventListener("change", (e) => applyBg(e.target.value));
+
+        const FONT_KEY = "oneline_font_v1";
+        const fontSelect = document.getElementById("fontSelect");
+        function applyFont(font) {
+          const val = font || "clean";
+          document.body.setAttribute("data-font", val);
+          if (fontSelect) fontSelect.value = val;
+          localStorage.setItem(FONT_KEY, val);
+        }
+        applyFont(localStorage.getItem(FONT_KEY) || "editorial");
+        fontSelect?.addEventListener("change", (e) => applyFont(e.target.value));
 
         const pin = await getMeta("pin");
         if (pin) {
