@@ -562,7 +562,10 @@
       background-image: radial-gradient(var(--border) 1.15px, transparent 1.15px);
       background-size: 22px 22px;
     }
-  </style>
+body:not(.tab-today) .topbar {
+  display: none;
+}
+    </style>
 </head>
 <body>
   <div id="lockScreen" class="lock-screen">
@@ -1062,6 +1065,7 @@
         if (tabName === "timeline") renderTimeline();
         if (tabName === "calendar") renderCalendar();
         if (tabName === "insights") renderInsights();
+        document.body.classList.toggle("tab-today", tabName === "today");
       }
 
       async function renderTimeline() {
