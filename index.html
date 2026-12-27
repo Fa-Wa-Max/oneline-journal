@@ -1591,6 +1591,7 @@ const calAddBtn = document.getElementById("cal-add");
         await loadDate(todayISO());
       });
     })();
+    document.body.classList.toggle("tab-today", !document.getElementById("tab-today")?.classList.contains("hidden"));
   </script>
   </body>
 </html>
