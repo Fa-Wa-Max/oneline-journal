@@ -876,6 +876,39 @@ body.cover-open .bottom-nav {
         garden: "#d99b8c"
       };
       const VALID_THEMES = new Set(Object.keys(THEME_COLORS));
+      const DEFAULT_FLORAL_TILE = document.body
+  ? ""
+  : "";
+
+function svgTile(inner, size = 220) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'>${inner}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const MONTH_FLORALS = {
+  "01": svgTile(`<g fill='none' stroke='%23586a74' stroke-width='1.4'><circle cx='60' cy='60' r='18'/><path d='M60 34v52M34 60h52M42 42l36 36M78 42L42 78'/><circle cx='165' cy='155' r='6' fill='%23dce5ea'/></g>`),
+  "02": svgTile(`<g stroke='%236f6259' stroke-width='1.4' fill='%23f5d5cc'><ellipse cx='70' cy='70' rx='14' ry='9' transform='rotate(-25 70 70)'/><ellipse cx='155' cy='145' rx='12' ry='8' transform='rotate(30 155 145)'/></g>`),
+  "03": svgTile(`<g fill='none' stroke='%235b493c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M36 68c16-14 34-10 38 4-14 14-32 10-38-4z' fill='%23a4c6a2' fill-opacity='0.65'/><g transform='translate(58 46)'><ellipse cx='0' cy='-16' rx='9' ry='15' fill='%23fcf4cf'/><ellipse cx='15' cy='-5' rx='9' ry='15' transform='rotate(72)' fill='%23fcf4cf'/><ellipse cx='9' cy='13' rx='9' ry='15' transform='rotate(144)' fill='%23fcf4cf'/><ellipse cx='-9' cy='13' rx='9' ry='15' transform='rotate(216)' fill='%23fcf4cf'/><ellipse cx='-15' cy='-5' rx='9' ry='15' transform='rotate(288)' fill='%23fcf4cf'/><circle cx='0' cy='0' r='5' fill='%23d99b8c'/></g><g transform='translate(168 156)'><ellipse cx='0' cy='-13' rx='7' ry='12' fill='%23f5d5cc'/><ellipse cx='12' cy='-4' rx='7' ry='12' transform='rotate(72)' fill='%23f5d5cc'/><ellipse cx='7' cy='11' rx='7' ry='12' transform='rotate(144)' fill='%23f5d5cc'/><ellipse cx='-7' cy='11' rx='7' ry='12' transform='rotate(216)' fill='%23f5d5cc'/><ellipse cx='-12' cy='-4' rx='7' ry='12' transform='rotate(288)' fill='%23f5d5cc'/><circle cx='0' cy='0' r='4' fill='%23e5a93c'/></g></g>`),
+  "04": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><circle cx='65' cy='70' r='11' fill='%23f7d6dc'/><circle cx='160' cy='150' r='9' fill='%23fcf4cf'/><path d='M90 120q25-30 50 0' fill='none' stroke='%237e9f93' stroke-width='2'/></g>`),
+  "05": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M40 160c20-55 55-90 110-115' fill='none' stroke='%235e6b52' stroke-width='2'/><circle cx='150' cy='45' r='12' fill='%23e5a93c' fill-opacity='0.75'/></g>`),
+  "06": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><circle cx='110' cy='110' r='16' fill='%23f2c94c' fill-opacity='0.65'/><path d='M110 72v20M110 128v20M72 110h20M128 110h20' stroke='%237e9f93' stroke-width='2'/></g>`),
+  "07": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M55 150c0-45 25-80 65-95' fill='none' stroke='%235e6b52' stroke-width='2'/><circle cx='120' cy='55' r='13' fill='%23d99b8c' fill-opacity='0.7'/></g>`),
+  "08": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><ellipse cx='75' cy='85' rx='18' ry='10' fill='%23a4c6a2' fill-opacity='0.65'/><ellipse cx='155' cy='140' rx='16' ry='9' fill='%23e5a93c' fill-opacity='0.55'/></g>`),
+  "09": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M50 65c35 15 65 55 110 95' fill='none' stroke='%238c5a2b' stroke-width='2'/><circle cx='155' cy='155' r='9' fill='%23c85a32' fill-opacity='0.7'/></g>`),
+  "10": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M60 140l45-70 45 70z' fill='%23d49b35' fill-opacity='0.55'/><circle cx='165' cy='60' r='7' fill='%23b43b2a' fill-opacity='0.6'/></g>`),
+  "11": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M45 165c40-35 80-75 130-115' fill='none' stroke='%23706455' stroke-width='2'/><circle cx='175' cy='50' r='8' fill='%239c7a54' fill-opacity='0.7'/></g>`),
+  "12": svgTile(`<g stroke='%23586a74' stroke-width='1.4'><path d='M50 150c35-25 75-65 120-100' fill='none' stroke='%235e6b52' stroke-width='2.2'/><circle cx='165' cy='55' r='6' fill='%23b43b2a'/><circle cx='180' cy='68' r='5' fill='%23b43b2a'/></g>`)
+};
+
+function applyMonthlyFloral(dateISO) {
+  const month = (dateISO || currentDate || todayISO()).slice(5, 7);
+  const tile = MONTH_FLORALS[month];
+  if (tile) {
+    document.body.style.setProperty("--floral-tile", tile);
+  } else {
+    document.body.style.removeProperty("--floral-tile");
+  }
+}
 
       const DB_NAME = "OneLineJournalDB";
       const DB_VERSION = 1;
