@@ -94,7 +94,6 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -1359,6 +1358,44 @@
         }
         applyFont(localStorage.getItem(FONT_KEY) || "editorial");
         fontSelect?.addEventListener("change", (e) => applyFont(e.target.value));
+        const SKIP_COVER_KEY = "oneline_skip_cover_v1";
+        const coverScreen = document.getElementById("coverScreen");
+        const coverQuote = document.getElementById("coverQuote");
+        const skipCoverCheckbox = document.getElementById("skipCoverCheckbox");
+
+        if (coverQuote) {
+          coverQuote.textContent = document.getElementById("quoteText")?.textContent || QUOTES[0];
+        }
+
+        function setCoverOpen(open) {
+          if (!coverScreen) return;
+          coverScreen.classList.toggle("hidden", !open);
+        }
+
+        const skipCover = localStorage.getItem(SKIP_COVER_KEY) === "1";
+        if (skipCoverCheckbox) skipCoverCheckbox.checked = skipCover;
+        setCoverOpen(!skipCover);
+
+        document.getElementById("enterJournalBtn")?.addEventListener("click", () => {
+          setCoverOpen(false);
+          switchTab("today");
+        });
+
+        document.getElementById("coverToCalendarBtn")?.addEventListener("click", () => {
+          setCoverOpen(false);
+          switchTab("calendar");
+        });
+
+        document.getElementById("openCoverBtn")?.addEventListener("click", () => {
+          if (coverQuote) {
+            coverQuote.textContent = document.getElementById("quoteText")?.textContent || coverQuote.textContent;
+          }
+          setCoverOpen(true);
+        });
+
+        skipCoverCheckbox?.addEventListener("change", (e) => {
+          localStorage.setItem(SKIP_COVER_KEY, e.target.checked ? "1" : "0");
+        });
 
         const pin = await getMeta("pin");
         if (pin) {
