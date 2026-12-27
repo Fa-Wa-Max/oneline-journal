@@ -582,14 +582,11 @@ html[data-theme="garden"] {
 /* Subtle floral wash across pages */
 body[data-bg="floral"] {
   background-color: var(--bg, #dcebe3);
-  background-image:
-    radial-gradient(circle at 18% 22%, rgba(252, 244, 207, 0.75) 0 6px, transparent 7px),
-    radial-gradient(circle at 82% 30%, rgba(235, 179, 165, 0.55) 0 5px, transparent 6px),
-    radial-gradient(circle at 35% 78%, rgba(164, 198, 162, 0.55) 0 7px, transparent 8px),
-    radial-gradient(circle at 74% 80%, rgba(252, 244, 207, 0.65) 0 5px, transparent 6px);
-  background-size: 160px 160px;
-}  
-    body.cover-open {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%235b493c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 68c16-14 34-10 38 4-14 14-32 10-38-4z' fill='%23a4c6a2' fill-opacity='0.65'/%3E%3Cpath d='M52 56c18-24 44-24 62-12' stroke='%236f6259'/%3E%3Cg transform='translate(58 46)'%3E%3Cellipse cx='0' cy='-16' rx='9' ry='15' fill='%23fcf4cf'/%3E%3Cellipse cx='15' cy='-5' rx='9' ry='15' transform='rotate(72)' fill='%23fcf4cf'/%3E%3Cellipse cx='9' cy='13' rx='9' ry='15' transform='rotate(144)' fill='%23fcf4cf'/%3E%3Cellipse cx='-9' cy='13' rx='9' ry='15' transform='rotate(216)' fill='%23fcf4cf'/%3E%3Cellipse cx='-15' cy='-5' rx='9' ry='15' transform='rotate(288)' fill='%23fcf4cf'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%23d99b8c'/%3E%3C/g%3E%3Cg transform='translate(168 156)'%3E%3Cellipse cx='0' cy='-13' rx='7' ry='12' fill='%23f5d5cc'/%3E%3Cellipse cx='12' cy='-4' rx='7' ry='12' transform='rotate(72)' fill='%23f5d5cc'/%3E%3Cellipse cx='7' cy='11' rx='7' ry='12' transform='rotate(144)' fill='%23f5d5cc'/%3E%3Cellipse cx='-7' cy='11' rx='7' ry='12' transform='rotate(216)' fill='%23f5d5cc'/%3E%3Cellipse cx='-12' cy='-4' rx='7' ry='12' transform='rotate(288)' fill='%23f5d5cc'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23e5a93c'/%3E%3C/g%3E%3Cpath d='M132 72c18 18 28 42 24 68' stroke='%236f6259'/%3E%3Cpath d='M144 92c16-4 26 4 28 16-14 4-24-2-28-16z' fill='%23a4c6a2' fill-opacity='0.6'/%3E%3Ccircle cx='182' cy='54' r='4' fill='%23d99b8c'/%3E%3Ccircle cx='194' cy='66' r='3' fill='%23fcf4cf'/%3E%3Ccircle cx='26' cy='176' r='4' fill='%23e5a93c'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+} 
+  body.cover-open {
   overflow: hidden;
   height: 100vh;
 }
