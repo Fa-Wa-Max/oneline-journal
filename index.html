@@ -440,6 +440,77 @@
       padding: 5px 8px;
       background: var(--surface-2);
     }
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 18% 20%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(212, 168, 79, 0.16), transparent 48%),
+        var(--bg);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .cover-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-card {
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 30px;
+      box-shadow: var(--shadow);
+    }
+    .cover-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .cover-title {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .cover-lead {
+      margin: 0 auto 24px;
+      max-width: 40ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .cover-quote {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-style: italic;
+      margin-bottom: 26px;
+    }
+    .cover-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cover-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -452,6 +523,22 @@
       <p id="unlockError" class="small" style="color:var(--danger);margin-top:8px;"></p>
     </div>
   </div>
+  <div id="coverScreen" class="cover-screen" aria-label="Journal Cover">
+    <div class="cover-card">
+      <div class="cover-eyebrow">365-Day Keepsake</div>
+      <h2 class="cover-title">OneLine</h2>
+      <p class="cover-lead">One honest sentence a day, framed in light, mood, and memory—built to feel like the finest book on your desk.</p>
+      <div id="coverQuote" class="cover-quote"></div>
+      <div class="cover-actions">
+        <button id="enterJournalBtn" type="button" class="primary" style="padding:12px 26px;">Open Today&apos;s Page</button>
+        <button id="coverToCalendarBtn" type="button" class="ghost" style="padding:12px 20px;">Planner Spread</button>
+      </div>
+      <label class="cover-toggle">
+        <input id="skipCoverCheckbox" type="checkbox" />
+        Open straight to Today next time
+      </label>
+    </div>
+  </div>
 
   <div class="app">
     <header class="topbar">
@@ -459,6 +546,7 @@
         <h1>OneLine</h1>
         <div class="sub" id="dayProgressText">365-Day Gratitude Journal</div>
       </div>
+
       <div class="controls">
         <select id="themeSelect" aria-label="Theme">
           <option value="linen">Warm Linen</option>
@@ -467,6 +555,7 @@
           <option value="rose">Terracotta Rose</option>
           <option value="obsidian">Obsidian Ink</option>
         </select>
+        <button id="openCoverBtn" type="button" class="ghost" title="Open Journal Cover">Cover</button>
         <button id="quickBackupBtn" class="ghost" title="Export JSON Backup">Backup</button>
         <button id="lockNowBtn" class="ghost" title="Lock Journal">Lock</button>
       </div>
