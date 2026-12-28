@@ -886,20 +886,219 @@ function svgTile(inner, size = 220) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 const MONTH_FLORALS = {
-  "01": svgTile(`<g fill='none' stroke='%23586a74' stroke-width='1.4'><circle cx='60' cy='60' r='18'/><path d='M60 34v52M34 60h52M42 42l36 36M78 42L42 78'/><circle cx='165' cy='155' r='6' fill='%23dce5ea'/></g>`),
-  "02": svgTile(`<g stroke='%236f6259' stroke-width='1.4' fill='%23f5d5cc'><ellipse cx='70' cy='70' rx='14' ry='9' transform='rotate(-25 70 70)'/><ellipse cx='155' cy='145' rx='12' ry='8' transform='rotate(30 155 145)'/></g>`),
-  "03": svgTile(`<g fill='none' stroke='%235b493c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M36 68c16-14 34-10 38 4-14 14-32 10-38-4z' fill='%23a4c6a2' fill-opacity='0.65'/><g transform='translate(58 46)'><ellipse cx='0' cy='-16' rx='9' ry='15' fill='%23fcf4cf'/><ellipse cx='15' cy='-5' rx='9' ry='15' transform='rotate(72)' fill='%23fcf4cf'/><ellipse cx='9' cy='13' rx='9' ry='15' transform='rotate(144)' fill='%23fcf4cf'/><ellipse cx='-9' cy='13' rx='9' ry='15' transform='rotate(216)' fill='%23fcf4cf'/><ellipse cx='-15' cy='-5' rx='9' ry='15' transform='rotate(288)' fill='%23fcf4cf'/><circle cx='0' cy='0' r='5' fill='%23d99b8c'/></g><g transform='translate(168 156)'><ellipse cx='0' cy='-13' rx='7' ry='12' fill='%23f5d5cc'/><ellipse cx='12' cy='-4' rx='7' ry='12' transform='rotate(72)' fill='%23f5d5cc'/><ellipse cx='7' cy='11' rx='7' ry='12' transform='rotate(144)' fill='%23f5d5cc'/><ellipse cx='-7' cy='11' rx='7' ry='12' transform='rotate(216)' fill='%23f5d5cc'/><ellipse cx='-12' cy='-4' rx='7' ry='12' transform='rotate(288)' fill='%23f5d5cc'/><circle cx='0' cy='0' r='4' fill='%23e5a93c'/></g></g>`),
-  "04": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><circle cx='65' cy='70' r='11' fill='%23f7d6dc'/><circle cx='160' cy='150' r='9' fill='%23fcf4cf'/><path d='M90 120q25-30 50 0' fill='none' stroke='%237e9f93' stroke-width='2'/></g>`),
-  "05": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M40 160c20-55 55-90 110-115' fill='none' stroke='%235e6b52' stroke-width='2'/><circle cx='150' cy='45' r='12' fill='%23e5a93c' fill-opacity='0.75'/></g>`),
-  "06": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><circle cx='110' cy='110' r='16' fill='%23f2c94c' fill-opacity='0.65'/><path d='M110 72v20M110 128v20M72 110h20M128 110h20' stroke='%237e9f93' stroke-width='2'/></g>`),
-  "07": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M55 150c0-45 25-80 65-95' fill='none' stroke='%235e6b52' stroke-width='2'/><circle cx='120' cy='55' r='13' fill='%23d99b8c' fill-opacity='0.7'/></g>`),
-  "08": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><ellipse cx='75' cy='85' rx='18' ry='10' fill='%23a4c6a2' fill-opacity='0.65'/><ellipse cx='155' cy='140' rx='16' ry='9' fill='%23e5a93c' fill-opacity='0.55'/></g>`),
-  "09": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M50 65c35 15 65 55 110 95' fill='none' stroke='%238c5a2b' stroke-width='2'/><circle cx='155' cy='155' r='9' fill='%23c85a32' fill-opacity='0.7'/></g>`),
-  "10": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M60 140l45-70 45 70z' fill='%23d49b35' fill-opacity='0.55'/><circle cx='165' cy='60' r='7' fill='%23b43b2a' fill-opacity='0.6'/></g>`),
-  "11": svgTile(`<g stroke='%235b493c' stroke-width='1.4'><path d='M45 165c40-35 80-75 130-115' fill='none' stroke='%23706455' stroke-width='2'/><circle cx='175' cy='50' r='8' fill='%239c7a54' fill-opacity='0.7'/></g>`),
-  "12": svgTile(`<g stroke='%23586a74' stroke-width='1.4'><path d='M50 150c35-25 75-65 120-100' fill='none' stroke='%235e6b52' stroke-width='2.2'/><circle cx='165' cy='55' r='6' fill='%23b43b2a'/><circle cx='180' cy='68' r='5' fill='%23b43b2a'/></g>`)
-};
+  // 01: Jasmine
+  "01": svgTile(`
+    <g stroke="#4f4238" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 192c18-46 44-82 88-112" fill="none" stroke="#6f7d63" stroke-width="2"/>
+      <path d="M46 152c-22-4-34-18-32-34 18 2 30 14 32 34z" fill="#8fa882"/>
+      <path d="M138 116c24-2 38-16 40-32-18 0-32 12-40 32z" fill="#8fa882"/>
+      <g transform="translate(68 112) rotate(-14)">
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(72)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(144)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(216)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(288)" fill="#fffdf7"/>
+        <circle cx="0" cy="0" r="5" fill="#e6b84c"/>
+      </g>
+      <g transform="translate(162 66) rotate(22) scale(0.85)">
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(72)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(144)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(216)" fill="#fffdf7"/>
+        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(288)" fill="#fffdf7"/>
+        <circle cx="0" cy="0" r="5" fill="#e6b84c"/>
+      </g>
+    </g>
+  `),
 
+  // 02: Red Rose
+  "02": svgTile(`
+    <g stroke="#4a1c1d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 206c-4-44-6-80 0-118" fill="none" stroke="#4f6d4f" stroke-width="2.4"/>
+      <path d="M108 158c-28-4-46-22-48-42 22 2 40 16 48 42z" fill="#5e7f5e"/>
+      <path d="M112 146c28-6 46-24 48-44-22 2-40 18-48 44z" fill="#5e7f5e"/>
+      <g transform="translate(110 82)">
+        <circle cx="0" cy="2" r="30" fill="#9e2a34"/>
+        <path d="M-28 2c0-20 14-30 28-30s28 10 28 30c0 16-14 26-28 26S-28 18-28 2z" fill="#c43844"/>
+        <path d="M-21 0c0-14 10-22 21-22s21 8 21 22c0 12-10 20-21 20S-21 12-21 0z" fill="#d94b57"/>
+        <path d="M-13-2c0-9 6-14 13-14s13 5 13 14c0 8-6 13-13 13S-13 6-13-2z" fill="#e66772"/>
+        <path d="M-6-3c4-7 12-6 14 2-4 7-11 7-14-2z" fill="#851e28"/>
+      </g>
+    </g>
+  `),
+
+  // 03: Cherry Blossom
+  "03": svgTile(`
+    <g stroke="#5c4348" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 196c48-42 104-86 188-146" fill="none" stroke="#6e534b" stroke-width="2.6"/>
+      <path d="M112 114l26-24M164 76l28 8" fill="none" stroke="#6e534b" stroke-width="1.8"/>
+      <g transform="translate(68 152) rotate(-18)">
+        <path d="M0-24c9-6 18 4 12 16 12 6 10 18-2 20-4 12-16 12-20 0-12-2-14-14-2-20-6-12 3-22 12-16z" fill="#f7c8d2"/>
+        <circle cx="0" cy="0" r="5" fill="#c95b73"/>
+      </g>
+      <g transform="translate(148 92) rotate(12) scale(0.92)">
+        <path d="M0-24c9-6 18 4 12 16 12 6 10 18-2 20-4 12-16 12-20 0-12-2-14-14-2-20-6-12 3-22 12-16z" fill="#fbd8df"/>
+        <circle cx="0" cy="0" r="5" fill="#c95b73"/>
+      </g>
+    </g>
+  `),
+
+  // 04: Daisy
+  "04": svgTile(`
+    <g stroke="#4e4a3b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 208c-2-42 4-76 0-112" fill="none" stroke="#6f915e" stroke-width="2.4"/>
+      <path d="M108 164c-26 2-44-12-48-30 22-2 38 10 48 30z" fill="#89ad74"/>
+      <g transform="translate(110 86)">
+        <ellipse cx="0" cy="-22" rx="8" ry="18" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(36)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(72)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(108)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(144)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(180)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(216)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(252)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(288)" fill="#ffffff"/>
+        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(324)" fill="#ffffff"/>
+        <circle cx="0" cy="0" r="12" fill="#f2c138"/>
+      </g>
+    </g>
+  `),
+
+  // 05: Lily of the Valley
+  "05": svgTile(`
+    <g stroke="#445446" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 202c10-66 36-122 86-162" fill="none" stroke="#6c946e" stroke-width="2.3"/>
+      <path d="M52 200c-6-58 14-112 46-152 16 42 12 96-10 152z" fill="#8bb38b"/>
+      <path d="M72 200c20-48 56-84 96-108-6 44-34 82-68 108z" fill="#a2c4a1"/>
+      <path d="M106 84c12 4 16 14 14 26h-22c2-12 4-22 8-26z" fill="#fffdf9"/>
+      <path d="M88 118c12 4 16 14 14 26H80c2-12 4-22 8-26z" fill="#fffdf9"/>
+      <path d="M74 152c12 4 16 14 14 26H66c2-12 4-22 8-26z" fill="#fffdf9"/>
+    </g>
+  `),
+
+  // 06: Peony
+  "06": svgTile(`
+    <g stroke="#5a363c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 208c2-40-2-76 0-110" fill="none" stroke="#5f7d5e" stroke-width="2.4"/>
+      <path d="M108 164c-28-6-42-24-44-42 22 4 38 18 44 42z" fill="#7fa17e"/>
+      <g transform="translate(110 86)">
+        <circle cx="0" cy="0" r="34" fill="#e88d9a"/>
+        <path d="M-32 4c-4-22 10-36 32-36s36 14 32 36c-4 18-18 28-32 28S-28 22-32 4z" fill="#f3a9b4"/>
+        <path d="M-22 0c-2-15 8-25 22-25s24 10 22 25c-2 13-12 20-22 20S-20 13-22 0z" fill="#fad0d6"/>
+        <path d="M-12-2c0-9 6-15 12-15s12 6 12 15c0 8-6 13-12 13S-12 6-12-2z" fill="#f5b8c2"/>
+        <circle cx="0" cy="-1" r="6" fill="#f2c45a"/>
+      </g>
+    </g>
+  `),
+
+  // 07: Lotus
+  "07": svgTile(`
+    <g stroke="#4f3b43" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 204v-68" fill="none" stroke="#6c8d74" stroke-width="2.4"/>
+      <ellipse cx="110" cy="184" rx="58" ry="15" fill="#7da386"/>
+      <g transform="translate(110 118)">
+        <path d="M0-36c14 14 18 32 0 46-18-14-14-32 0-46z" fill="#f3a6b8"/>
+        <path d="M-34 8c4-18 18-28 34-34-4 18-14 30-34 34z" fill="#e58ca2"/>
+        <path d="M34 8c-4-18-18-28-34-34 4 18 14 30 34 34z" fill="#e58ca2"/>
+        <path d="M-46 18c8-14 24-22 46-22-12 14-28 22-46 22z" fill="#f7c4d0"/>
+        <path d="M46 18c-8-14-24-22-46-22 12 14 28 22 46 22z" fill="#f7c4d0"/>
+        <circle cx="0" cy="4" r="7" fill="#e8b84b"/>
+      </g>
+    </g>
+  `),
+
+  // 08: Sunflower
+  "08": svgTile(`
+    <g stroke="#4d3818" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 212c-2-42 2-74 0-104" fill="none" stroke="#5b7843" stroke-width="3"/>
+      <path d="M108 168c-34-4-54-24-56-48 28 4 48 20 56 48z" fill="#759656"/>
+      <g transform="translate(110 92)">
+        <ellipse cx="0" cy="-31" rx="9" ry="20" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(30)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(60)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(90)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(120)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(150)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(180)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(210)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(240)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(270)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(300)" fill="#f4be2a"/>
+        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(330)" fill="#f4be2a"/>
+        <circle cx="0" cy="0" r="19" fill="#593722"/>
+        <circle cx="0" cy="0" r="13" fill="#422717"/>
+      </g>
+    </g>
+  `),
+
+  // 09: Aster
+  "09": svgTile(`
+    <g stroke="#433852" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 208c2-42-2-78 0-112" fill="none" stroke="#688263" stroke-width="2.3"/>
+      <g transform="translate(110 88)">
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" fill="#a88fd4"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(40)" fill="#b7a1de"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(80)" fill="#a88fd4"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(120)" fill="#b7a1de"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(160)" fill="#a88fd4"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(200)" fill="#b7a1de"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(240)" fill="#a88fd4"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(280)" fill="#b7a1de"/>
+        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(320)" fill="#a88fd4"/>
+        <circle cx="0" cy="0" r="12" fill="#e8b438"/>
+      </g>
+    </g>
+  `),
+
+  // 10: Marigold
+  "10": svgTile(`
+    <g stroke="#593215" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 208c-3-40 3-76 0-110" fill="none" stroke="#687a4e" stroke-width="2.4"/>
+      <path d="M108 162c-26-2-42-16-46-32 22 0 36 12 46 32z" fill="#7c915d"/>
+      <g transform="translate(110 88)">
+        <path d="M0-32c14 6 24 16 28 32-12 10-22 14-28 14s-16-4-28-14c4-16 14-26 28-32z" fill="#e87722"/>
+        <path d="M-24-4c4-18 14-26 24-28 10 2 20 10 24 28-10 12-18 18-24 18S-14 8-24-4z" fill="#f29424"/>
+        <circle cx="0" cy="-2" r="12" fill="#f7b733"/>
+      </g>
+    </g>
+  `),
+
+  // 11: Chrysanthemum
+  "11": svgTile(`
+    <g stroke="#4f2d1d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 208v-112" fill="none" stroke="#6c7a5c" stroke-width="2.4"/>
+      <g transform="translate(110 88)">
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" fill="#b85d3b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(45)" fill="#c96f4b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(90)" fill="#b85d3b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(135)" fill="#c96f4b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(180)" fill="#b85d3b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(225)" fill="#c96f4b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(270)" fill="#b85d3b"/>
+        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(315)" fill="#c96f4b"/>
+        <circle cx="0" cy="0" r="10" fill="#d9933b"/>
+      </g>
+    </g>
+  `),
+
+  // 12: Poinsettia
+  "12": svgTile(`
+    <g stroke="#4a191c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 128l-34 46M110 128l34 46M110 128v62" fill="none" stroke="#3c6644" stroke-width="2.2"/>
+      <path d="M76 174c-22-8-34-26-30-46 18 8 30 22 30 46z" fill="#4b7d54"/>
+      <path d="M144 174c22-8 34-26 30-46-18 8-30 22-30 46z" fill="#4b7d54"/>
+      <g transform="translate(110 92)">
+        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(0)"/>
+        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(60)"/>
+        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(120)"/>
+        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(180)"/>
+        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(240)"/>
+        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="8" fill="#f2c138"/>
+      </g>
+    </g>
+  `)
+};
 function applyMonthlyFloral(dateISO) {
   const month = (dateISO || currentDate || todayISO()).slice(5, 7);
   const tile = MONTH_FLORALS[month];
