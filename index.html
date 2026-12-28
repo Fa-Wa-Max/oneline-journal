@@ -880,223 +880,337 @@ body.cover-open .bottom-nav {
   ? ""
   : "";
 
-function svgTile(inner, size = 220) {
+function svgTile(inner, size = 260, defs = "") {
   const cleanInner = inner.replace(/%23/gi, "#");
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'>${cleanInner}</svg>`;
+  const cleanDefs = defs.replace(/%23/gi, "#");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 260 260'><defs>${cleanDefs}</defs>${cleanInner}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-const MONTH_FLORALS = {
-  // 01: Jasmine
+  const MONTH_FLORALS = {
+  // 01: Jasmine (ivory gouache + warm pollen glow)
   "01": svgTile(`
-    <g stroke="#4f4238" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M28 192c18-46 44-82 88-112" fill="none" stroke="#6f7d63" stroke-width="2"/>
-      <path d="M46 152c-22-4-34-18-32-34 18 2 30 14 32 34z" fill="#8fa882"/>
-      <path d="M138 116c24-2 38-16 40-32-18 0-32 12-40 32z" fill="#8fa882"/>
-      <g transform="translate(68 112) rotate(-14)">
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(72)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(144)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(216)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(288)" fill="#fffdf7"/>
-        <circle cx="0" cy="0" r="5" fill="#e6b84c"/>
+    <g stroke="#5a4c40" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 232c28-56 64-100 122-144" fill="none" stroke="url(#stemSage)" stroke-width="4.2" opacity="0.85"/>
+      <path d="M74 176c-34-8-52-28-46-48 26 6 44 22 46 48z" fill="url(#leafSage)" opacity="0.85"/>
+      <path d="M156 126c34-6 54-24 52-44-26 4-44 20-52 44z" fill="url(#leafSage)" opacity="0.8"/>
+      <g transform="translate(96 132) rotate(-18)">
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(72)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(144)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(216)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(288)" fill="url(#ivoryPetal)"/>
+        <circle cx="0" cy="0" r="8" fill="url(#goldCenter)"/>
       </g>
-      <g transform="translate(162 66) rotate(22) scale(0.85)">
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(72)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(144)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(216)" fill="#fffdf7"/>
-        <path d="M0-24c8 0 10 12 0 24-10-12-8-24 0-24z" transform="rotate(288)" fill="#fffdf7"/>
-        <circle cx="0" cy="0" r="5" fill="#e6b84c"/>
+      <g transform="translate(194 78) rotate(24) scale(0.76)">
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(72)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(144)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(216)" fill="url(#ivoryPetal)"/>
+        <path d="M0-38c12 0 15 18 0 38-15-20-12-38 0-38z" transform="rotate(288)" fill="url(#ivoryPetal)"/>
+        <circle cx="0" cy="0" r="8" fill="url(#goldCenter)"/>
       </g>
     </g>
+  `, 260, `
+    <radialGradient id="ivoryPetal" cx="50%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f5efe2"/><stop offset="100%" stop-color="#dfd3be"/>
+    </radialGradient>
+    <radialGradient id="goldCenter" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f7d572"/><stop offset="100%" stop-color="#c98d2b"/>
+    </radialGradient>
+    <linearGradient id="leafSage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a6be9b"/><stop offset="100%" stop-color="#698262"/>
+    </linearGradient>
+    <linearGradient id="stemSage" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d7357"/><stop offset="100%" stop-color="#8da685"/>
+    </linearGradient>
   `),
 
-  // 02: Red Rose
+  // 02: Red Rose (layered velvet crimson + veins)
   "02": svgTile(`
-    <g stroke="#4a1c1d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 206c-4-44-6-80 0-118" fill="none" stroke="#4f6d4f" stroke-width="2.4"/>
-      <path d="M108 158c-28-4-46-22-48-42 22 2 40 16 48 42z" fill="#5e7f5e"/>
-      <path d="M112 146c28-6 46-24 48-44-22 2-40 18-48 44z" fill="#5e7f5e"/>
-      <g transform="translate(110 82)">
-        <circle cx="0" cy="2" r="30" fill="#9e2a34"/>
-        <path d="M-28 2c0-20 14-30 28-30s28 10 28 30c0 16-14 26-28 26S-28 18-28 2z" fill="#c43844"/>
-        <path d="M-21 0c0-14 10-22 21-22s21 8 21 22c0 12-10 20-21 20S-21 12-21 0z" fill="#d94b57"/>
-        <path d="M-13-2c0-9 6-14 13-14s13 5 13 14c0 8-6 13-13 13S-13 6-13-2z" fill="#e66772"/>
-        <path d="M-6-3c4-7 12-6 14 2-4 7-11 7-14-2z" fill="#851e28"/>
+    <g stroke="#592227" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248c-4-54-6-96 0-142" fill="none" stroke="#537352" stroke-width="4.5" opacity="0.85"/>
+      <path d="M128 194c-38-6-60-28-62-54 30 4 52 22 62 54z" fill="url(#roseLeaf)"/>
+      <path d="M132 180c38-8 60-30 62-56-30 4-52 24-62 56z" fill="url(#roseLeaf)"/>
+      <path d="M84 166l28 14M176 152l-28 14" fill="none" stroke="#395239" stroke-width="1" opacity="0.6"/>
+      <g transform="translate(130 102)">
+        <circle cx="0" cy="4" r="46" fill="#7c1922" opacity="0.28"/>
+        <path d="M-42 6c-6-32 16-48 42-48s48 16 42 48c-6 26-24 40-42 40S-36 32-42 6z" fill="url(#roseOuter)"/>
+        <path d="M-32 2c-4-24 12-36 32-36s36 12 32 36c-4 20-18 32-32 32S-28 22-32 2z" fill="url(#roseMid)"/>
+        <path d="M-20-2c-2-16 8-25 20-25s22 9 20 25c-2 14-12 22-20 22S-18 12-20-2z" fill="url(#roseInner)"/>
+        <path d="M-10-4c4-12 18-12 22 2-6 10-16 10-22-2z" fill="#6b141d"/>
       </g>
     </g>
+  `, 260, `
+    <radialGradient id="roseOuter" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#df5361"/><stop offset="65%" stop-color="#ad2431"/><stop offset="100%" stop-color="#6e131c"/>
+    </radialGradient>
+    <radialGradient id="roseMid" cx="45%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ed6f7b"/><stop offset="70%" stop-color="#c43340"/><stop offset="100%" stop-color="#841923"/>
+    </radialGradient>
+    <radialGradient id="roseInner" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f5959e"/><stop offset="100%" stop-color="#b52633"/>
+    </radialGradient>
+    <linearGradient id="roseLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ca179"/><stop offset="100%" stop-color="#456345"/>
+    </linearGradient>
   `),
 
-  // 03: Cherry Blossom
+  // 03: Cherry Blossom (watercolor blush + delicate stamens)
   "03": svgTile(`
-    <g stroke="#5c4348" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16 196c48-42 104-86 188-146" fill="none" stroke="#6e534b" stroke-width="2.6"/>
-      <path d="M112 114l26-24M164 76l28 8" fill="none" stroke="#6e534b" stroke-width="1.8"/>
-      <g transform="translate(68 152) rotate(-18)">
-        <path d="M0-24c9-6 18 4 12 16 12 6 10 18-2 20-4 12-16 12-20 0-12-2-14-14-2-20-6-12 3-22 12-16z" fill="#f7c8d2"/>
-        <circle cx="0" cy="0" r="5" fill="#c95b73"/>
+    <g stroke="#704e56" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 234c62-56 128-108 214-174" fill="none" stroke="url(#barkGrad)" stroke-width="4.4" opacity="0.88"/>
+      <path d="M138 134l34-32M196 90l32 10" fill="none" stroke="url(#barkGrad)" stroke-width="2.4"/>
+      <g transform="translate(86 180) rotate(-16)">
+        <path d="M0-34c12-8 24 6 16 22 16 8 14 24-2 26-6 16-22 16-28 0-16-2-18-18-2-26-8-16 4-30 16-22z" fill="url(#sakuraGrad)"/>
+        <circle cx="0" cy="0" r="6" fill="#b84a64"/>
+        <path d="M0 0l-9-11M0 0l10-8M0 0l7 11M0 0l-11 6" stroke="#8a3349" stroke-width="0.9"/>
       </g>
-      <g transform="translate(148 92) rotate(12) scale(0.92)">
-        <path d="M0-24c9-6 18 4 12 16 12 6 10 18-2 20-4 12-16 12-20 0-12-2-14-14-2-20-6-12 3-22 12-16z" fill="#fbd8df"/>
-        <circle cx="0" cy="0" r="5" fill="#c95b73"/>
+      <g transform="translate(178 108) rotate(14) scale(0.88)">
+        <path d="M0-34c12-8 24 6 16 22 16 8 14 24-2 26-6 16-22 16-28 0-16-2-18-18-2-26-8-16 4-30 16-22z" fill="url(#sakuraGrad)"/>
+        <circle cx="0" cy="0" r="6" fill="#b84a64"/>
       </g>
     </g>
+  `, 260, `
+    <radialGradient id="sakuraGrad" cx="45%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#fff0f4"/><stop offset="65%" stop-color="#f7c2cf"/><stop offset="100%" stop-color="#df97aa"/>
+    </radialGradient>
+    <linearGradient id="barkGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5c443d"/><stop offset="100%" stop-color="#87695f"/>
+    </linearGradient>
   `),
 
-  // 04: Daisy
+  // 04: Daisy (crisp shaded petals + domed golden center)
   "04": svgTile(`
-    <g stroke="#4e4a3b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 208c-2-42 4-76 0-112" fill="none" stroke="#6f915e" stroke-width="2.4"/>
-      <path d="M108 164c-26 2-44-12-48-30 22-2 38 10 48 30z" fill="#89ad74"/>
-      <g transform="translate(110 86)">
-        <ellipse cx="0" cy="-22" rx="8" ry="18" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(36)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(72)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(108)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(144)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(180)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(216)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(252)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(288)" fill="#ffffff"/>
-        <ellipse cx="0" cy="-22" rx="8" ry="18" transform="rotate(324)" fill="#ffffff"/>
-        <circle cx="0" cy="0" r="12" fill="#f2c138"/>
+    <g stroke="#5e5744" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248c-2-52 4-92 0-136" fill="none" stroke="#6c8f5c" stroke-width="3.6"/>
+      <path d="M128 194c-34 2-56-16-60-38 28-2 48 12 60 38z" fill="url(#daisyLeaf)"/>
+      <g transform="translate(130 104)">
+        <ellipse cx="0" cy="-28" rx="10" ry="23" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(36)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(72)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(108)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(144)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(180)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(216)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(252)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(288)" fill="url(#daisyPetal)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="23" transform="rotate(324)" fill="url(#daisyPetal)"/>
+        <circle cx="0" cy="0" r="15" fill="url(#daisyCore)"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="daisyPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#f7f4ec"/><stop offset="100%" stop-color="#ded6c3"/>
+    </linearGradient>
+    <radialGradient id="daisyCore" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffe073"/><stop offset="75%" stop-color="#e3a826"/><stop offset="100%" stop-color="#ad7912"/>
+    </radialGradient>
+    <linearGradient id="daisyLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ec28a"/><stop offset="100%" stop-color="#5d7d4d"/>
+    </linearGradient>
   `),
 
   // 05: Lily of the Valley
   "05": svgTile(`
-    <g stroke="#445446" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M48 202c10-66 36-122 86-162" fill="none" stroke="#6c946e" stroke-width="2.3"/>
-      <path d="M52 200c-6-58 14-112 46-152 16 42 12 96-10 152z" fill="#8bb38b"/>
-      <path d="M72 200c20-48 56-84 96-108-6 44-34 82-68 108z" fill="#a2c4a1"/>
-      <path d="M106 84c12 4 16 14 14 26h-22c2-12 4-22 8-26z" fill="#fffdf9"/>
-      <path d="M88 118c12 4 16 14 14 26H80c2-12 4-22 8-26z" fill="#fffdf9"/>
-      <path d="M74 152c12 4 16 14 14 26H66c2-12 4-22 8-26z" fill="#fffdf9"/>
+    <g stroke="#4e6150" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M68 238c14-78 46-142 104-188" fill="none" stroke="#6a916b" stroke-width="3.2"/>
+      <path d="M72 236c-8-70 18-132 58-180 20 50 14 114-14 180z" fill="url(#lotvLeafA)" opacity="0.88"/>
+      <path d="M96 236c24-56 68-98 114-126-8 52-40 96-80 126z" fill="url(#lotvLeafB)" opacity="0.82"/>
+      <path d="M136 96c15 5 20 18 18 32H126c2-15 5-27 10-32z" fill="url(#ivoryPetal)"/>
+      <path d="M114 136c15 5 20 18 18 32h-28c2-15 5-27 10-32z" fill="url(#ivoryPetal)"/>
+      <path d="M98 176c15 5 20 18 18 32H88c2-15 5-27 10-32z" fill="url(#ivoryPetal)"/>
     </g>
+  `, 260, `
+    <radialGradient id="ivoryPetal" cx="45%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e3dccd"/>
+    </radialGradient>
+    <linearGradient id="lotvLeafA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ec49d"/><stop offset="100%" stop-color="#5d805d"/>
+    </linearGradient>
+    <linearGradient id="lotvLeafB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#769e76"/><stop offset="100%" stop-color="#b7d4b6"/>
+    </linearGradient>
   `),
 
   // 06: Peony
   "06": svgTile(`
-    <g stroke="#5a363c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 208c2-40-2-76 0-110" fill="none" stroke="#5f7d5e" stroke-width="2.4"/>
-      <path d="M108 164c-28-6-42-24-44-42 22 4 38 18 44 42z" fill="#7fa17e"/>
-      <g transform="translate(110 86)">
-        <circle cx="0" cy="0" r="34" fill="#e88d9a"/>
-        <path d="M-32 4c-4-22 10-36 32-36s36 14 32 36c-4 18-18 28-32 28S-28 22-32 4z" fill="#f3a9b4"/>
-        <path d="M-22 0c-2-15 8-25 22-25s24 10 22 25c-2 13-12 20-22 20S-20 13-22 0z" fill="#fad0d6"/>
-        <path d="M-12-2c0-9 6-15 12-15s12 6 12 15c0 8-6 13-12 13S-12 6-12-2z" fill="#f5b8c2"/>
-        <circle cx="0" cy="-1" r="6" fill="#f2c45a"/>
+    <g stroke="#6b3e46" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248c2-50-2-92 0-134" fill="none" stroke="#618260" stroke-width="3.8"/>
+      <path d="M128 196c-34-8-52-30-54-52 28 6 46 22 54 52z" fill="#7da17c"/>
+      <g transform="translate(130 104)">
+        <circle cx="0" cy="0" r="46" fill="url(#peonyDeep)"/>
+        <path d="M-42 6c-6-28 14-46 42-46s48 18 42 46c-6 24-24 36-42 36S-36 30-42 6z" fill="url(#peonyMid)"/>
+        <path d="M-28 0c-4-20 10-32 28-32s32 12 28 32c-4 18-16 26-28 26S-24 18-28 0z" fill="url(#peonySoft)"/>
+        <circle cx="0" cy="-2" r="8" fill="#f5ca5c"/>
       </g>
     </g>
+  `, 260, `
+    <radialGradient id="peonyDeep" cx="40%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#f2a2b0"/><stop offset="100%" stop-color="#c46677"/>
+    </radialGradient>
+    <radialGradient id="peonyMid" cx="45%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffd4dc"/><stop offset="100%" stop-color="#e38b9c"/>
+    </radialGradient>
+    <radialGradient id="peonySoft" cx="50%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#fff0f3"/><stop offset="100%" stop-color="#f2b3bf"/>
+    </radialGradient>
   `),
 
   // 07: Lotus
   "07": svgTile(`
-    <g stroke="#4f3b43" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 204v-68" fill="none" stroke="#6c8d74" stroke-width="2.4"/>
-      <ellipse cx="110" cy="184" rx="58" ry="15" fill="#7da386"/>
-      <g transform="translate(110 118)">
-        <path d="M0-36c14 14 18 32 0 46-18-14-14-32 0-46z" fill="#f3a6b8"/>
-        <path d="M-34 8c4-18 18-28 34-34-4 18-14 30-34 34z" fill="#e58ca2"/>
-        <path d="M34 8c-4-18-18-28-34-34 4 18 14 30 34 34z" fill="#e58ca2"/>
-        <path d="M-46 18c8-14 24-22 46-22-12 14-28 22-46 22z" fill="#f7c4d0"/>
-        <path d="M46 18c-8-14-24-22-46-22 12 14 28 22 46 22z" fill="#f7c4d0"/>
-        <circle cx="0" cy="4" r="7" fill="#e8b84b"/>
+    <g stroke="#5c434d" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="130" cy="218" rx="70" ry="18" fill="url(#padGrad)" opacity="0.85"/>
+      <g transform="translate(130 140)">
+        <path d="M-56 22c10-18 30-28 56-28-14 18-34 28-56 28z" fill="url(#lotusLight)"/>
+        <path d="M56 22c-10-18-30-28-56-28 14 18 34 28 56 28z" fill="url(#lotusLight)"/>
+        <path d="M-40 10c6-24 22-36 40-44-4 24-18 38-40 44z" fill="url(#lotusMid)"/>
+        <path d="M40 10c-6-24-22-36-40-44 4 24 18 38 40 44z" fill="url(#lotusMid)"/>
+        <path d="M0-46c18 18 22 40 0 58-22-18-18-40 0-58z" fill="url(#lotusTip)"/>
+        <circle cx="0" cy="4" r="9" fill="#f0c24b"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="lotusLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe0e8"/><stop offset="100%" stop-color="#e396aa"/>
+    </linearGradient>
+    <linearGradient id="lotusMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7b7c7"/><stop offset="100%" stop-color="#cf768d"/>
+    </linearGradient>
+    <radialGradient id="lotusTip" cx="50%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#fff5f7"/><stop offset="100%" stop-color="#eb9cb1"/>
+    </radialGradient>
+    <radialGradient id="padGrad" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#9ec2a5"/><stop offset="100%" stop-color="#5d8267"/>
+    </radialGradient>
   `),
 
   // 08: Sunflower
   "08": svgTile(`
-    <g stroke="#4d3818" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 212c-2-42 2-74 0-104" fill="none" stroke="#5b7843" stroke-width="3"/>
-      <path d="M108 168c-34-4-54-24-56-48 28 4 48 20 56 48z" fill="#759656"/>
-      <g transform="translate(110 92)">
-        <ellipse cx="0" cy="-31" rx="9" ry="20" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(30)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(60)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(90)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(120)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(150)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(180)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(210)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(240)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(270)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(300)" fill="#f4be2a"/>
-        <ellipse cx="0" cy="-31" rx="9" ry="20" transform="rotate(330)" fill="#f4be2a"/>
-        <circle cx="0" cy="0" r="19" fill="#593722"/>
-        <circle cx="0" cy="0" r="13" fill="#422717"/>
+    <g stroke="#593f18" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 252c-2-52 2-92 0-128" fill="none" stroke="#5d7d44" stroke-width="4.4"/>
+      <path d="M128 198c-40-6-64-30-66-58 34 4 58 24 66 58z" fill="#779957"/>
+      <g transform="translate(130 110)">
+        <ellipse cx="0" cy="-38" rx="11" ry="25" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(30)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(60)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(90)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(120)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(150)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(180)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(210)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(240)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(270)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(300)" fill="url(#sunPetal)"/>
+        <ellipse cx="0" cy="-38" rx="11" ry="25" transform="rotate(330)" fill="url(#sunPetal)"/>
+        <circle cx="0" cy="0" r="24" fill="url(#sunCenter)"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="sunPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe05c"/><stop offset="70%" stop-color="#f2b824"/><stop offset="100%" stop-color="#cf8615"/>
+    </linearGradient>
+    <radialGradient id="sunCenter" cx="38%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#7a4e32"/><stop offset="75%" stop-color="#4d2d1a"/><stop offset="100%" stop-color="#2e190d"/>
+    </radialGradient>
   `),
 
   // 09: Aster
   "09": svgTile(`
-    <g stroke="#433852" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 208c2-42-2-78 0-112" fill="none" stroke="#688263" stroke-width="2.3"/>
-      <g transform="translate(110 88)">
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" fill="#a88fd4"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(40)" fill="#b7a1de"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(80)" fill="#a88fd4"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(120)" fill="#b7a1de"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(160)" fill="#a88fd4"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(200)" fill="#b7a1de"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(240)" fill="#a88fd4"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(280)" fill="#b7a1de"/>
-        <ellipse cx="0" cy="-25" rx="6.5" ry="20" transform="rotate(320)" fill="#a88fd4"/>
-        <circle cx="0" cy="0" r="12" fill="#e8b438"/>
+    <g stroke="#4f4261" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248c2-52-2-96 0-138" fill="none" stroke="#6c8767" stroke-width="3.4"/>
+      <g transform="translate(130 106)">
+        <ellipse cx="0" cy="-31" rx="8" ry="25" fill="url(#asterA)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(40)" fill="url(#asterB)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(80)" fill="url(#asterA)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(120)" fill="url(#asterB)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(160)" fill="url(#asterA)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(200)" fill="url(#asterB)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(240)" fill="url(#asterA)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(280)" fill="url(#asterB)"/>
+        <ellipse cx="0" cy="-31" rx="8" ry="25" transform="rotate(320)" fill="url(#asterA)"/>
+        <circle cx="0" cy="0" r="15" fill="url(#goldCenter)"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="asterA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d2c2f2"/><stop offset="100%" stop-color="#8b6ec2"/>
+    </linearGradient>
+    <linearGradient id="asterB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3d7fa"/><stop offset="100%" stop-color="#a288d4"/>
+    </linearGradient>
+    <radialGradient id="goldCenter" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ffe180"/><stop offset="100%" stop-color="#cc9129"/>
+    </radialGradient>
   `),
 
   // 10: Marigold
   "10": svgTile(`
-    <g stroke="#593215" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 208c-3-40 3-76 0-110" fill="none" stroke="#687a4e" stroke-width="2.4"/>
-      <path d="M108 162c-26-2-42-16-46-32 22 0 36 12 46 32z" fill="#7c915d"/>
-      <g transform="translate(110 88)">
-        <path d="M0-32c14 6 24 16 28 32-12 10-22 14-28 14s-16-4-28-14c4-16 14-26 28-32z" fill="#e87722"/>
-        <path d="M-24-4c4-18 14-26 24-28 10 2 20 10 24 28-10 12-18 18-24 18S-14 8-24-4z" fill="#f29424"/>
-        <circle cx="0" cy="-2" r="12" fill="#f7b733"/>
+    <g stroke="#693b18" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248c-3-48 3-92 0-134" fill="none" stroke="#6c8052" stroke-width="3.6"/>
+      <path d="M128 194c-32-2-52-20-56-40 28 0 44 16 56 40z" fill="#7f9660"/>
+      <g transform="translate(130 106)">
+        <path d="M0-40c18 8 30 20 35 40-14 12-26 18-35 18s-21-6-35-18c5-20 17-32 35-40z" fill="url(#mariDeep)"/>
+        <path d="M-30-4c6-22 18-32 30-34 12 2 24 12 30 34-12 14-22 22-30 22S-18 10-30-4z" fill="url(#mariBright)"/>
+        <circle cx="0" cy="-2" r="15" fill="#fac03b"/>
       </g>
     </g>
+  `, 260, `
+    <radialGradient id="mariDeep" cx="45%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ff9d3b"/><stop offset="100%" stop-color="#c95714"/>
+    </radialGradient>
+    <radialGradient id="mariBright" cx="45%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffd059"/><stop offset="100%" stop-color="#eb781c"/>
+    </radialGradient>
   `),
 
   // 11: Chrysanthemum
   "11": svgTile(`
-    <g stroke="#4f2d1d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 208v-112" fill="none" stroke="#6c7a5c" stroke-width="2.4"/>
-      <g transform="translate(110 88)">
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" fill="#b85d3b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(45)" fill="#c96f4b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(90)" fill="#b85d3b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(135)" fill="#c96f4b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(180)" fill="#b85d3b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(225)" fill="#c96f4b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(270)" fill="#b85d3b"/>
-        <path d="M0-34c6 12 6 22 0 34-6-12-6-22 0-34z" transform="rotate(315)" fill="#c96f4b"/>
-        <circle cx="0" cy="0" r="10" fill="#d9933b"/>
+    <g stroke="#5e3623" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 248V112" fill="none" stroke="#6f7e5f" stroke-width="3.6"/>
+      <g transform="translate(130 106)">
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" fill="url(#mumA)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(45)" fill="url(#mumB)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(90)" fill="url(#mumA)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(135)" fill="url(#mumB)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(180)" fill="url(#mumA)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(225)" fill="url(#mumB)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(270)" fill="url(#mumA)"/>
+        <path d="M0-42c8 16 8 28 0 42-8-14-8-26 0-42z" transform="rotate(315)" fill="url(#mumB)"/>
+        <circle cx="0" cy="0" r="13" fill="#e6a347"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="mumA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e38d66"/><stop offset="100%" stop-color="#9e4727"/>
+    </linearGradient>
+    <linearGradient id="mumB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2aa82"/><stop offset="100%" stop-color="#b85b35"/>
+    </linearGradient>
   `),
 
   // 12: Poinsettia
   "12": svgTile(`
-    <g stroke="#4a191c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M110 128l-34 46M110 128l34 46M110 128v62" fill="none" stroke="#3c6644" stroke-width="2.2"/>
-      <path d="M76 174c-22-8-34-26-30-46 18 8 30 22 30 46z" fill="#4b7d54"/>
-      <path d="M144 174c22-8 34-26 30-46-18 8-30 22-30 46z" fill="#4b7d54"/>
-      <g transform="translate(110 92)">
-        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(0)"/>
-        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(60)"/>
-        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(120)"/>
-        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(180)"/>
-        <path d="M0-42l12 28L0-4-12 28z" fill="#c92a37" transform="rotate(240)"/>
-        <path d="M0-42l12 28L0-4-12 28z" fill="#d93846" transform="rotate(300)"/>
-        <circle cx="0" cy="0" r="8" fill="#f2c138"/>
+    <g stroke="#591f24" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M130 152l-40 54M130 152l40 54M130 152v76" fill="none" stroke="#3f6b47" stroke-width="3.6"/>
+      <path d="M90 206c-28-10-42-32-38-56 22 10 38 28 38 56z" fill="url(#hollyLeaf)"/>
+      <path d="M170 206c28-10 42-32 38-56-22 10-38 28-38 56z" fill="url(#hollyLeaf)"/>
+      <g transform="translate(130 110)">
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(0)"/>
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(60)"/>
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(120)"/>
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(180)"/>
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(240)"/>
+        <path d="M0-52l15 34L0-4-15 34z" fill="url(#poinRed)" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="10" fill="#f7cb45"/>
       </g>
     </g>
+  `, 260, `
+    <linearGradient id="poinRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f04d5c"/><stop offset="100%" stop-color="#9e1925"/>
+    </linearGradient>
+    <linearGradient id="hollyLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ca175"/><stop offset="100%" stop-color="#33593a"/>
+    </linearGradient>
   `)
 };
 function applyMonthlyFloral(dateISO) {
