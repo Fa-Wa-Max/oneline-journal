@@ -1284,6 +1284,9 @@ function applyMonthlyFloral(dateISO) {
         const container = document.getElementById("calendarContainer");
         const y = calCursor.getFullYear();
         const m = calCursor.getMonth();
+        applyMonthlyFloral(`${y}-${String(m + 1).padStart(2, "0")}-01`);
+
+        if (calYearMode) {
 
         if (calYearMode) {
           document.getElementById("calendarTitle").textContent = `${y} Year Grid (${isLeapYear(y) ? 366 : 365} days)`;
