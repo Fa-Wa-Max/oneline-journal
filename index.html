@@ -905,6 +905,7 @@ function applyMonthlyFloral(dateISO) {
   const tile = MONTH_FLORALS[month];
   if (tile) {
     document.body.style.setProperty("--floral-tile", tile);
+    console.log("FLORAL:", month, Boolean(tile), document.body.dataset.bg);
   } else {
     document.body.style.removeProperty("--floral-tile");
   }
